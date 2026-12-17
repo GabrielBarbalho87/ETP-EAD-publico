@@ -1,0 +1,870 @@
+/* ============================================================
+   aluno.css — O MUNDO DO ALUNO.
+
+   Cabeçalho, barra de baixo, a TRILHA de aulas, o cadeado dos
+   módulos trancados e a barrinha de progresso.
+
+   Tudo copiado do mockup aprovado. O que foi acrescentado aqui é
+   só o que mockup parado não tem: o comportamento no computador
+   (o mockup só desenhou o celular do aluno) e os estados de
+   clique.
+   ============================================================ */
+
+/* ============================================================
+   O ESQUELETO DA TELA
+
+   Três faixas empilhadas: cabeçalho em cima, conteúdo no meio
+   (é o único que rola), barra de botões embaixo.
+
+   A barra de baixo só existe no CELULAR. No computador ela vira
+   um menu no cabeçalho — dedo no rodapé é confortável no celular,
+   mas no computador o mouse já está lá em cima.
+   ============================================================ */
+
+.aluno-tela {
+  min-height: 100vh;
+
+  /* 100dvh = a altura REAL da tela do celular, já descontando a
+     barra do navegador que aparece e some ao rolar. Com o 100vh
+     antigo, a barra de baixo ficava escondida atrás da barra do
+     Chrome no iPhone. */
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+}
+
+/* ---------- O cabeçalho ---------- */
+
+.aluno-topo {
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+  padding: 14px 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  /* Fica grudado no topo enquanto a pessoa rola a lista de aulas:
+     ela nunca perde de vista em que curso está. */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.aluno-topo__voltar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.aluno-topo__voltar:active {
+  transform: translate(1px, 1px);
+}
+
+/* Só o símbolo da marca, do tamanho de um botão — o cabeçalho do
+   aluno é estreito no celular e a logo inteira não caberia sem
+   comer o título. */
+.aluno-topo__marca {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.aluno-topo__t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.aluno-topo__c {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray);
+}
+
+/* Empurra o que vier depois para a direita (o botão de sair). */
+.aluno-topo__espaco {
+  margin-left: auto;
+}
+
+/* ---------- O miolo ---------- */
+
+.aluno-corpo {
+  /* Ocupa toda a sobra de altura entre cabeçalho e barra. */
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* No computador a leitura fica desconfortável se a linha
+     atravessa a tela toda. */
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- A barra de baixo (só no celular) ---------- */
+
+.aluno-nav {
+  background: var(--white);
+  border-top: 3px solid var(--navy);
+  display: grid;
+  /* 6 desde 10/09/2026, com a aba "Dúvidas". */
+  grid-template-columns: repeat(6, 1fr);
+  padding: 8px 2px 12px;
+
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+
+  /* No iPhone existe uma faixa embaixo (a barrinha de gesto).
+     Sem isto, o último botão fica embaixo dela e não dá pra
+     apertar. */
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.aluno-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gray);
+
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.aluno-nav__item--on {
+  color: var(--navy);
+}
+
+/* O botão de onde a pessoa está ganha a bolinha verde. */
+.aluno-nav__item--on .aluno-nav__bola {
+  background: var(--green);
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 3px 10px;
+}
+
+/* Com 6 abas, cada uma tem ~60px num celular comum. min-width: 0
+   deixa a coluna encolher em vez de uma palavra comprida
+   ("Exercícios") empurrar as vizinhas. */
+.aluno-nav__item { min-width: 0; }
+
+/* ============================================================
+   🔔 A BOLINHA DE RESPOSTA NOVA (10/09/2026)
+
+   Âmbar com borda navy: é "atenção, tem coisa pra você", na
+   mesma linguagem de borda grossa do resto. A mesma classe vale
+   na barra de baixo e no menu do computador.
+   ============================================================ */
+.aviso-bolinha {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--warning);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Na barra de baixo ela senta no canto do ícone, como em todo
+   aplicativo de celular. */
+.aluno-nav__bola { position: relative; }
+
+.aluno-nav__bola .aviso-bolinha {
+  position: absolute;
+  top: -7px;
+  right: -11px;
+}
+
+@media (min-width: 768px) {
+  /* No computador a barra de baixo some — quem navega é o menu
+     do cabeçalho, logo abaixo. */
+  .aluno-nav {
+    display: none;
+  }
+}
+
+/* ============================================================
+   O MENU DO CABEÇALHO (só no computador)
+
+   No celular ele some e quem manda é a barra de baixo. Os dois
+   saem da MESMA lista no LayoutAluno.jsx, pra nunca ficarem
+   diferentes.
+   ============================================================ */
+
+.aluno-menu {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .aluno-menu {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .aluno-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 2.5px solid transparent;
+
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gray);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .aluno-menu__item:hover {
+    background: var(--ground);
+    color: var(--navy);
+  }
+
+  /* A aba de onde a pessoa está: verde com borda navy, a mesma
+     linguagem da bolinha da barra de baixo. */
+  .aluno-menu__item--on {
+    background: var(--green);
+    border-color: var(--navy);
+    color: var(--navy);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .aluno-menu__item--on:hover {
+    background: var(--green);
+  }
+}
+
+/* ============================================================
+   A BARRINHA DE PROGRESSO
+   ============================================================ */
+
+.barra {
+  height: 14px;
+  background: var(--ground);
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra__fill {
+  height: 100%;
+  background: var(--green);
+  border-right: 2px solid var(--navy);
+  transition: width 0.3s ease;
+}
+
+/* Quando chega a 100% o risquinho da ponta some — senão fica um
+   traço solto encostado na borda. */
+.barra__fill--full {
+  border-right: none;
+}
+
+.progresso-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.progresso-linha span:last-child {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray);
+}
+
+/* ============================================================
+   O CABEÇALHO DE CADA MÓDULO
+   ============================================================ */
+
+.modulo-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modulo-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 900;
+  flex-shrink: 0;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.modulo-num--feito   { background: var(--green); }
+.modulo-num--agora   { background: var(--navy); color: var(--white); }
+.modulo-num--travado {
+  background: var(--ground);
+  border-color: var(--gray);
+  color: var(--gray);
+  box-shadow: none;
+}
+
+.modulo-t {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.modulo-t--travado { color: var(--gray); }
+
+.modulo-s {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.card--travado { background: var(--ground); }
+
+/* ============================================================
+   A DISCIPLINA DENTRO DO MÓDULO (29/08/2026)
+
+   O curso é Módulo → Disciplina → Aula. A disciplina precisa
+   parecer um degrau ABAIXO do módulo e ACIMA da aula — se ela
+   tivesse o mesmo peso do módulo, o aluno leria dois títulos do
+   mesmo tamanho e não entenderia o que está dentro do quê.
+
+   Por isso a hierarquia é feita de três coisas somadas, e todas
+   funcionam sem depender de enxergar cor: o quadradinho do número
+   é MENOR que o do módulo (28 contra 40), o título é menor, e um
+   fio vertical à esquerda amarra as aulas à disciplina delas.
+   ============================================================ */
+
+.disc {
+  border-left: 2.5px solid var(--navy);
+  padding-left: 14px;
+  margin-bottom: 18px;
+}
+
+.disc:last-child { margin-bottom: 0; }
+
+.disc__cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.disc__n {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+  background: var(--white);
+  color: var(--navy);
+}
+
+.disc__t {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.disc__s {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* A disciplina trancada fica cinza inteira — o aluno vê o nome
+   (pra saber o que vem pela frente) mas percebe de longe que
+   ainda não é a vez dela. */
+.disc__cab--travada .disc__n {
+  background: var(--ground);
+  border-color: var(--gray);
+  color: var(--gray);
+}
+
+.disc__cab--travada .disc__t { color: var(--gray); }
+
+/* O motivo do cadeado. Tracejado pelo mesmo motivo do .trava do
+   módulo: diferencia "ainda não disponível" de "conteúdo". */
+.disc__travada {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  background: var(--ground);
+  border: 2px dashed var(--gray);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+/* ============================================================
+   O AVISO DE MÓDULO TRANCADO
+
+   A borda TRACEJADA (em vez de inteira) é o que diferencia "isto
+   ainda não está disponível" de "isto é conteúdo". A pessoa
+   entende antes mesmo de ler.
+   ============================================================ */
+
+.trava {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ground);
+  border: 2.5px dashed var(--navy);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.trava__icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.trava__t {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.trava__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* ============================================================
+   🔑 A TRILHA — o elemento assinatura do app.
+
+   Um fio vertical ligando as aulas, com uma bolinha em cada uma.
+   Verde = já assistiu. Halo verde = é aqui que você está.
+   Cinza = ainda falta.
+
+   Ela responde sozinha a pergunta "onde eu parei?", que é a
+   primeira coisa que o aluno pensa ao abrir o app.
+   ============================================================ */
+
+/* A PILHA DE CARTÕES DE MÓDULO.
+
+   Antes os cartões eram filhos diretos do miolo da página, e quem
+   dava o respiro entre eles era o gap do .aluno-corpo. Desde
+   26/08/2026 eles vivem dentro do componente TrilhaDoCurso (a
+   mesma trilha aparece na aba Aulas e na lateral da tela de
+   assistir), então o respiro passou a ser daqui — senão os
+   cartões ficariam colados um no outro. */
+.trilha-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trilha {
+  display: flex;
+  flex-direction: column;
+}
+
+.trilha__item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.trilha__item:last-child { padding-bottom: 0; }
+
+/* O FIO. É um retângulo fino que desce da bolinha até a próxima. */
+.trilha__item::before {
+  content: '';
+  position: absolute;
+  left: 14.5px;
+  top: 34px;
+  bottom: 0;
+  width: 3px;
+  background: var(--line);
+}
+
+/* Na última aula não há próxima — o fio some, senão sobra um
+   rabinho solto embaixo. */
+.trilha__item:last-child::before { display: none; }
+
+/* Trecho já percorrido fica verde. */
+.trilha__item--feita::before { background: var(--green); }
+
+.trilha__ponto {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+
+  /* Fica por cima do fio, senão o fio corta a bolinha ao meio. */
+  z-index: 1;
+}
+
+.trilha__ponto--feita   { background: var(--green); border-color: var(--navy); }
+.trilha__ponto--agora   { border-color: var(--green); box-shadow: 0 0 0 5px rgba(0, 200, 90, 0.28); }
+.trilha__ponto--travado { background: var(--ground); border-color: var(--gray); color: var(--gray); }
+
+.trilha__texto { padding-top: 3px; }
+
+.trilha__nome {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Aula de módulo trancado: título em cinza. O aluno VÊ o que vem
+   pela frente (decisão de tela do mockup), mas dá pra perceber de
+   longe que ainda não abriu. */
+.trilha__item--futura .trilha__nome { color: var(--gray); }
+
+.trilha__sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.trilha__sub .t { font-family: var(--mono); }
+
+.trilha__agora {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #059669;
+}
+
+/* A aula liberada é um BOTÃO, mas não pode parecer botão de
+   formulário: tem que continuar sendo a linha da trilha. */
+.trilha__link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.trilha__link:hover .trilha__nome { color: var(--royal); }
+
+/* Aula de módulo trancado não é clicável — e o cursor precisa
+   dizer isso antes do clique frustrado. */
+.trilha__texto--travado { cursor: not-allowed; }
+
+/* ------------------------------------------------------------
+   O CADEADO DO EXERCÍCIO (01/09/2026)
+
+   A aula seguinte só abre depois que o exercício da anterior for
+   respondido. Duas coisas precisam ficar visíveis sem o aluno
+   clicar em nada: QUAL aula está segurando a fila, e POR QUÊ as
+   de baixo não abrem.
+   ------------------------------------------------------------ */
+
+/* A linha trancada: sem clique, e o título já em cinza. */
+.trilha__link--travada {
+  cursor: not-allowed;
+  display: block;
+  width: 100%;
+}
+
+.trilha__link--travada .trilha__nome { color: var(--gray); }
+
+/* O motivo escrito embaixo do nome. Cadeado sem explicação vira
+   ligação pra secretaria. */
+.trilha__motivo {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.35;
+  margin-top: 3px;
+  text-align: left;
+}
+
+/* "Exercício pendente": o aviso na aula que segurou a fila. Ele
+   é AVISO, não erro — âmbar, não vermelho: o aluno não fez nada
+   de errado, só falta uma etapa. */
+.trilha__pendente {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #b45309;
+}
+
+/* 📌 09/09/2026 — O PLAY AO LADO DO NOME DA AULA ATUAL.
+   Ele diz "clica aqui pra começar": a linha inteira já era um
+   botão, mas nada na tela contava isso.
+
+   ⚠️ `vertical-align` e não flex: o nome da aula quebra em duas
+   linhas nos títulos longos, e num flex o play iria pro meio da
+   caixa em vez de ficar junto da PRIMEIRA linha, que é onde o
+   olho começa a ler. */
+.trilha__play {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-right: 5px;
+  color: var(--royal);
+}
+
+/* ⚠️ `.modulo-s__pend` (o "N exercícios a responder" do módulo e
+   da disciplina) e `.trilha__ex-fazer` (o "a responder" da linha
+   do exercício) foram RETIRADOS em 09/09/2026, a pedido dela: o
+   aviso vive num lugar só agora, o "Exercício pendente" ao lado
+   da aula. As classes saíram junto pra ninguém achar que ainda
+   existe um estado de tela que não existe mais. */
+
+/* ============================================================
+   O EXERCÍCIO NA TRILHA, EMBAIXO DA AULA (03/09/2026)
+
+   Pedido da direção: "os exercícios abaixo de cada aula, para
+   saber de qual exercício é". Até aqui a trilha só dizia
+   "Exercício pendente" na aula: o aluno sabia que existia um, mas
+   não o nome, nem a nota, nem tinha onde clicar.
+
+   🔑 A linha do exercício é DELIBERADAMENTE diferente da linha da
+   aula — caixinha com borda, menor, sem bolinha na trilha. As duas
+   agora moram uma embaixo da outra, e se parecessem irmãs o aluno
+   contaria o exercício como se fosse mais uma aula pra assistir.
+   ============================================================ */
+
+/* A caixa que segura a aula E os exercícios dela dentro da segunda
+   coluna do `.trilha__item`.
+   ⚠️ `min-width: 0` porque ela é filha de grade: sem isso um título
+   comprido empurra a coluna e estoura o cartão do módulo. */
+.trilha__col { min-width: 0; }
+
+.trilha__exs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* A linha é um BOTÃO, mas não pode parecer botão de formulário —
+   a mesma regra da linha da aula. */
+.trilha__ex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trilha__ex:hover {
+  border-color: var(--royal);
+  background: var(--ground);
+}
+
+/* Trancado: ou a aula ainda não abriu, ou ele já gastou as duas
+   tentativas. O tracejado diz "não dá pra entrar aqui" para quem
+   não distingue cor — a mesma escolha do `.solta-aqui` do admin. */
+.trilha__ex--travado {
+  cursor: not-allowed;
+  background: var(--ground);
+  border-style: dashed;
+}
+
+.trilha__ex-icone {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  background: var(--white);
+}
+
+.trilha__ex-icone--ok { background: var(--green); }
+
+.trilha__ex--travado .trilha__ex-icone {
+  border-color: var(--gray);
+  color: var(--gray);
+  background: var(--white);
+}
+
+.trilha__ex-texto {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.trilha__ex-nome {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.trilha__ex--travado .trilha__ex-nome { color: var(--gray); }
+
+.trilha__ex-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.3;
+}
+
+/* ---------- O bloco "Revisão do módulo" ----------
+   O exercício que não é de aula nenhuma. Fica no fim do cartão,
+   separado por um traço, porque ele não pertence à fila das aulas
+   — e é isso que o tracejado conta antes de qualquer texto. */
+.revisao {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line);
+}
+
+.revisao__cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Aqui não há aula acima pra recuar em relação a ela. */
+.trilha__exs--revisao { margin-top: 0; }
+
+/* ============================================================
+   RECADOS DE TELA VAZIA / CARREGANDO
+   ============================================================ */
+
+.aviso-vazio {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.carregando-centro {
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+  color: var(--navy);
+}
+
+/* ============================================================
+   📌 02/09/2026 — O BOTÃO DE VOLTAR PRO MINHAS APOSTILAS.
+
+   Ele fica no cabeçalho e NÃO na barra de baixo, de propósito: a
+   barra é "onde ando dentro do EAD", e este botão SAI do EAD.
+   Misturar os dois faria o aluno tocar nele achando que é mais
+   uma aba daqui.
+
+   Visual de link, não de botão cheio: ele não pode competir com o
+   que a pessoa veio fazer (assistir aula).
+   ============================================================ */
+.aluno-topo__apostilas {
+  margin-left: auto;          /* empurra pra ponta direita */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aluno-topo__apostilas:hover {
+  background: var(--ground);
+  border-color: var(--navy);
+}
+
+/* 📌 10/09/2026 — NO CELULAR A FRASE APARECE, EM DUAS LINHAS.
+   Antes sobrava só o ícone, e ela pediu o nome escrito: ícone
+   sozinho obriga o aluno a adivinhar o que acontece ao tocar.
+   Numa linha só, "Voltar para Apostilas" comeria metade do
+   cabeçalho e espremeria o título da tela. Quebrando em duas
+   ("Voltar para" / "Apostilas"), o botão fica da largura de
+   "Voltar para" e da altura do título, que já tem duas linhas. */
+@media (max-width: 560px) {
+  .aluno-topo__apostilas {
+    padding: 5px 10px 5px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .aluno-topo__apostilas span { max-width: 76px; }
+}
+
+/* ⚠️ O MENU DO COMPUTADOR JÁ TEM `margin-left: auto` (a partir de
+   768px). Com os DOIS empurrando, o espaço livre se divide entre
+   eles e o botão fica boiando no meio do cabeçalho.
+   Quem empurra passa a ser só o botão; o menu vem colado depois.
+   👉 O 768 aqui tem que ser o MESMO da regra do menu lá em cima —
+   se um dia mudar, muda nos dois. */
+@media (min-width: 768px) {
+  .aluno-menu { margin-left: 10px; }
+}

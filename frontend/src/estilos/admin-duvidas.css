@@ -1,0 +1,150 @@
+/* ============================================================
+   admin-duvidas.css — A FILA DE DÚVIDAS E A CONVERSA.
+   📌 09/09/2026, 26ª entrega.
+
+   A tela existe para responder UMA pergunta de relance: o que
+   está atrasado? Por isso o selo de estado vem antes do assunto,
+   e os dois contadores ficam grandes no topo.
+   ============================================================ */
+
+.duv-explica {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.duv-filtro {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Os dois números da cobrança ---------- */
+.duv-resumo {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.duv-resumo__cx {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+}
+
+/* Vencidas em âmbar, não em vermelho: é uma cobrança, não um
+   erro do sistema. E o número zero fica igual aos outros — pintar
+   de âmbar um "0 atrasadas" seria alarme sem motivo. */
+.duv-resumo__cx--mal {
+  border-color: var(--warning);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.duv-resumo__n {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.duv-resumo__t {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+/* ---------- A linha da fila ---------- */
+/* A linha inteira é um botão, mas tem que continuar parecendo uma
+   linha de lista — mesma receita do material de apoio. */
+.duv-linha {
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  text-align: left;
+  cursor: pointer;
+  align-items: center;
+}
+
+.duv-linha:hover .linha__t { color: var(--royal); }
+
+.duv-linha__topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duv-linha__pe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.duv-linha__pe span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* "sem professor definido" — a disciplina que ninguém assumiu.
+   Precisa saltar: é a única linha da fila em que a coordenação
+   tem uma segunda coisa a fazer além de responder. */
+.duv-sem-dono {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.duv-seta { transform: rotate(-90deg); }
+
+/* ---------- Os selos de estado ---------- */
+.duv-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ⚠️ Todos têm PALAVRA além da cor. Quem não distingue cor
+   precisa ler o estado igual — e num relatório impresso em preto
+   e branco a cor não existe. */
+.duv-selo--mal    { background: rgba(245, 158, 11, 0.22); color: #8a5a00; }
+.duv-selo--espera { background: var(--line); color: var(--gray); }
+.duv-selo--ok     { background: rgba(0, 200, 90, 0.16); color: var(--green-dark); }
+.duv-selo--fim    { background: var(--line); color: var(--gray); }
+
+/* ---------- A conversa ----------
+   ⚠️ As classes das MENSAGENS (.duv-conversa, .duv-msg e as
+   filhas) moram em duvidas-aluno.css e valem aqui também, de
+   propósito: as duas telas mostram a MESMA conversa, e o aluno e
+   o professor precisam estar vendo o mesmo desenho quando
+   conversam por telefone sobre ela. Duas cópias divergem. */
+
+
+/* O cabeçalho da conversa: o estado, quem perguntou e até quando
+   responder. Fica acima das mensagens porque é o que decide se
+   quem abriu vai responder AGORA ou depois. */
+.duv-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+}

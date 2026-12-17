@@ -1,0 +1,834 @@
+/* ============================================================
+   admin.css — O PAINEL DA ESCOLA.
+
+   Menu navy fixo na esquerda, cabeçalho branco com faixa navy,
+   e o conteúdo em cartões de borda grossa. Igual ao mockup.
+
+   ⚠️ O mockup do admin foi desenhado SÓ para computador (foi o
+   que ela pediu: "quero o mockup do admin no computador em todas
+   as partes"). Mas secretaria também abre coisa no celular, então
+   acrescentei o comportamento pra tela estreita: o menu vira uma
+   gaveta. A APARÊNCIA no computador continua idêntica.
+   ============================================================ */
+
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--ground);
+}
+
+/* ============================================================
+   O MENU DA ESQUERDA
+   ============================================================ */
+
+.side {
+  background: var(--navy);
+  color: #CBD5E1;
+  display: flex;
+  flex-direction: column;
+
+  /* Fica parado enquanto o conteúdo rola. */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  /* 11/09/2026: 100dvh = a altura que o aparelho MOSTRA, sem a
+     faixa escondida atrás da barra do navegador. Quem não conhece
+     o dvh fica com o 100vh da linha de cima. */
+  height: 100dvh;
+}
+
+.side__logo {
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A logo branca dentro do menu navy. */
+.side__logo-img {
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+}
+
+.side__version {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.04em;
+}
+
+.side__user {
+  margin: 14px 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+}
+
+.side__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--green);
+  border: 2px solid var(--white);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.side__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.side__role {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+/* 🪤 10/09/2026: o menu tem a altura EXATA da tela (100vh). Quando
+   a lista passou a não caber (entrou "Atendimento > Dúvidas"), o
+   "Sair" vazou pra baixo da faixa navy e ficou branco no fundo
+   claro — quase invisível. Agora a LISTA rola por dentro e o pé
+   com o "Sair" fica sempre à vista. min-height: 0 é o que deixa um
+   filho de flex encolher abaixo do próprio conteúdo; sem ele o
+   overflow nunca entra em ação. */
+.side__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 12px;
+
+  /* Barra fina e discreta no navy, em vez da cinza clara padrão. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.side__section {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: rgba(255, 255, 255, 0.35);
+  padding: 14px 10px 8px;
+}
+
+.side__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+
+  /* A borda transparente reserva o espaço que o item ativo vai
+     usar. Sem ela, o menu "pula" 2px quando você troca de tela. */
+  border: 2px solid transparent;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: #CBD5E1;
+
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.side__item:hover { background: rgba(255, 255, 255, 0.07); }
+
+.side__item--active {
+  background: var(--green);
+  border-color: var(--white);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.side__item--active:hover { background: var(--green); }
+
+/* 🔔 10/09/2026 — a bolinha do "Dúvidas": quantas esperam
+   resposta. Âmbar com borda navy, a mesma da bolinha do aluno;
+   empurrada pra direita pra não grudar no texto. */
+.side__aviso {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--warning);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.side__foot {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.side__logout {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.side__logout:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--white);
+}
+
+/* 📌 10/09/2026 — o "Voltar para Apostilas", em cima do "Sair".
+   Mesmo desenho do Sair (os dois saem do EAD); só precisa deixar
+   de ter cara de link e ganhar um respiro até o botão de baixo. */
+.side__apostilas {
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   O LADO DIREITO
+   ============================================================ */
+
+/* min-width:0 evita que uma tabela larga estique a coluna e
+   empurre o menu pra fora da tela. */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top {
+  background: var(--white);
+  border-bottom: 3px solid var(--navy);
+  min-height: 64px;
+  padding: 10px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top__title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.top__crumb {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+}
+
+.top__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================
+   📌 02/09/2026 — O CABEÇALHO DO ADMIN NO CELULAR: DUAS LINHAS.
+
+   Numa linha só, o TÍTULO e os BOTÕES disputavam a mesma largura
+   e ninguém cedia: o seletor de unidade e os botões de ação não
+   encolhem (têm texto que não pode quebrar), então quem encolhia
+   era o título — e ele passava POR BAIXO deles. Na tela de Cursos
+   virava "Curs"; na de Relatório, a palavra caía letra por letra
+   numa coluna estreita e empurrava o cabeçalho pra baixo.
+
+   🔑 O conserto NÃO é encolher fonte nem cortar o título com "…":
+   é parar de exigir que as duas coisas caibam lado a lado. Título
+   em cima, ações embaixo — cada um com a largura inteira.
+
+   Só no celular. No computador cabe tudo numa linha, e lá as duas
+   linhas só desperdiçariam altura.
+   ============================================================ */
+@media (max-width: 700px) {
+  .top {
+    flex-direction: column;
+    align-items: stretch;   /* cada linha ocupa a largura toda */
+    gap: 10px;
+  }
+
+  /* Os botões seguem a mesma leitura do resto da tela (da
+     esquerda pra direita) e QUEBRAM para a linha de baixo quando
+     não couberem — em vez de vazar pra fora do cabeçalho. */
+  .top__right {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  /* Tela sem botão nenhum E sem unidade escrita: a segunda linha
+     não existe, e sem isto ela ainda cobraria o espaço do `gap`
+     — uma folga solta embaixo do título, sem nada dentro. */
+  .top__right:empty { display: none; }
+}
+
+.page {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ============================================================
+   AS LISTAS (curso, módulo, aula, aluno)
+
+   Não é <table> de propósito: as colunas mudam de tela pra tela
+   e no celular elas precisam empilhar. Grid resolve os dois.
+   ============================================================ */
+
+.linha {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 2.5px solid var(--navy);
+}
+
+.linha:last-child { border-bottom: none; }
+
+.linha--cab {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.linha--ativa { background: rgba(0, 200, 90, 0.1); }
+
+.linha--clicavel { cursor: pointer; }
+.linha--clicavel:hover { background: rgba(26, 77, 181, 0.06); }
+
+.linha__t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.linha__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.linha__acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Os botõezinhos quadrados de editar/apagar. */
+.acao {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.acao:hover { background: var(--ground); }
+.acao:active { transform: translate(1px, 1px); }
+
+/* Botão que não cabe agora (subir a primeira pergunta, tirar a
+   2ª alternativa quando só sobraram duas) fica apagado em vez de
+   sumir: some da tela muda o lugar dos outros e confunde. */
+.acao:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.acao:disabled:hover { background: var(--white); }
+.acao:disabled:active { transform: none; }
+
+/* Apagar é vermelho: precisa ser diferente à primeira vista dos
+   outros botões, porque é o único que não tem volta. */
+.acao--perigo {
+  border-color: #DC2626;
+  color: #DC2626;
+}
+
+.acao--perigo:hover { background: #FEF2F2; }
+
+/* ============================================================
+   O MEDIDOR DE ACERTO POR PERGUNTA ("onde a turma errou")
+   ============================================================ */
+
+.medidor-linha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.medidor-linha:last-child { border-bottom: none; }
+
+.medidor-linha__t {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.medidor {
+  height: 12px;
+  background: var(--ground);
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.medidor i {
+  display: block;
+  height: 100%;
+  border-right: 2px solid var(--navy);
+}
+
+.medidor-pct {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 800;
+  width: 52px;
+  text-align: right;
+}
+
+/* ⚠️ A cor sozinha não conta a história pra quem não distingue
+   verde de vermelho — por isso o número em % está sempre escrito
+   do lado. A cor é reforço, não a informação. */
+.pct--alto  { color: #059669; }
+.pct--medio { color: #B45309; }
+.pct--baixo { color: #DC2626; }
+
+/* ============================================================
+   A JANELA DE CONFIRMAÇÃO (modal)
+   ============================================================ */
+
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 15, 69, 0.55);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--white);
+  border: 3px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--navy-dark);
+  padding: 24px;
+  width: 100%;
+  max-width: 430px;
+
+  /* Numa tela baixa, um formulário longo precisa rolar dentro da
+     janela em vez de vazar pra fora dela. */
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.modal__t {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.modal__s {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-bottom: 18px;
+}
+
+.modal__botoes {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* Janela mais larga, pra montar quiz e cadastrar aula. */
+.modal--largo { max-width: 640px; }
+
+/* ============================================================
+   📱 O PAINEL NO CELULAR
+
+   O mockup do admin só foi desenhado pra computador. Mas a
+   secretaria vai abrir isso no celular uma hora, então: o menu
+   vira gaveta e as listas empilham, em vez de a tela quebrar.
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .admin-shell { grid-template-columns: 1fr; }
+
+  .side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 60;
+
+    /* 🪤 11/09/2026: sem isto a altura de cima (100vh) vencia o
+       bottom: 0, e no celular o 100vh é MAIOR que a tela visível —
+       conta a faixa atrás da barra do Chrome. O pé da gaveta, com o
+       "Voltar para Apostilas" e o "Sair", ficava escondido ali, e
+       rolar não adiantava (gaveta fixa não rola com a página).
+       Com auto, quem manda é top: 0 + bottom: 0 = a tela de verdade. */
+    height: auto;
+
+    /* Fica escondida à esquerda até alguém abrir. */
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .side--aberta { transform: translateX(0); }
+
+  .side-fundo {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 15, 69, 0.5);
+    z-index: 55;
+  }
+
+  .page { padding: 16px; }
+  .top { padding: 10px 16px; }
+}
+
+/* O botão que abre a gaveta só existe no celular. */
+.abrir-menu { display: none; }
+
+@media (max-width: 900px) {
+  .abrir-menu {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2.5px solid var(--navy);
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+/* ============================================================
+   AVISOS DE ESTADO
+   ============================================================ */
+
+.admin-vazio {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.recado-ok {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(0, 200, 90, 0.14);
+  border: 2.5px solid var(--green-dark);
+  border-radius: 11px;
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #065F46;
+}
+
+/* ============================================================
+   O SELETOR DE UNIDADE (cabeçalho)
+
+   Fica no canto direito do cabeçalho, junto dos botões da tela.
+   Só o super-admin vê o <select>; quem é de uma unidade só vê o
+   nome dela escrito.
+   ============================================================ */
+
+.unidade-troca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.unidade-troca__rot {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.unidade-troca__select {
+  background: var(--white);
+  border: 2.5px solid var(--navy);
+  border-radius: 10px;
+  padding: 7px 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+
+  box-shadow: var(--shadow-hard-sm);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Quem é de uma unidade só não escolhe nada — mas precisa
+   enxergar de quem é o conteúdo que está editando. */
+.unidade-fixa {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--ground);
+  border: 2.5px solid var(--navy);
+  border-radius: 10px;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+
+/* No celular o cabeçalho fica apertado: a palavra "Unidade" sai
+   e sobra o próprio seletor, que já diz o que é. */
+@media (max-width: 900px) {
+  .unidade-troca__rot { display: none; }
+}
+
+/* ============================================================
+   OS EXERCÍCIOS DENTRO DO CARTÃO DO MÓDULO
+
+   Vêm depois das aulas, com fundo cinza, porque é essa a ordem
+   real: o aluno assiste e só então responde.
+   ============================================================ */
+
+.exercicios-do-modulo {
+  background: var(--ground);
+  border-top: 2.5px solid var(--navy);
+  padding: 4px 0 2px;
+}
+
+/* ============================================================
+   O EXERCÍCIO EMBAIXO DA AULA (03/09/2026)
+
+   Pedido da direção: "os exercícios abaixo de cada aula, para saber
+   de qual exercício é". Antes todos ficavam juntos num bloco no
+   rodapé do módulo — e num módulo de 8 aulas com 8 exercícios não
+   havia como saber qual era de qual.
+
+   Duas coisas fazem a linha se ler como FILHA da aula de cima, sem
+   nenhuma palavra explicando:
+     • o RECUO, que alinha o exercício com o título da aula (e não
+       com o número dela);
+     • o FUNDO mais claro, o mesmo do bloco de disciplina.
+   ============================================================ */
+
+/* As colunas moram aqui, e não num style inline como nas outras
+   linhas desta tela, porque no celular elas precisam virar duas —
+   e style inline ganha de qualquer regra deste arquivo. */
+.linha--ex { grid-template-columns: 1fr 150px 80px; }
+
+.linha--ex-da-aula {
+  background: var(--ground);
+
+  /* 🔑 68px = os 20px de respiro da linha + os 34px da coluna do
+     número da aula + os 14px de gap. É essa conta que faz o
+     exercício começar exatamente embaixo do NOME da aula.
+     ⚠️ Mudou a grade da LinhaDeAula, mude este número junto. */
+  padding-left: 68px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* O título do exercício é menor que o da aula de propósito: a aula
+   é o assunto, o exercício é o que vem junto com ela. */
+.linha__t--ex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+}
+
+/* 📌 25/11/2026 — a etiqueta da prova do minicurso. */
+.selo-prova {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 200, 90, 0.16);
+  color: #065F46;
+}
+
+/* Alinha o texto de baixo com o NOME, não com o ícone (15px do
+   ícone + 7px do gap). Sem isto ele começa 22px à esquerda do
+   título e a linha parece torta. */
+.linha--ex-da-aula .linha__s { padding-left: 22px; }
+
+@media (max-width: 700px) {
+  /* Some a coluna do "quantos responderam" e o recuo encolhe: com
+     as três colunas e 68px de recuo, o TÍTULO — que é a única coisa
+     que esta alteração existe pra mostrar — ficava espremido em uns
+     poucos caracteres. */
+  .linha--ex { grid-template-columns: 1fr 80px; }
+  .linha--ex .linha__quantos { display: none; }
+  .linha--ex-da-aula { padding-left: 34px; }
+}
+
+/* ============================================================
+   ARRASTAR PARA ORGANIZAR (29/08/2026)
+
+   Duas marcas, e as duas precisam ser óbvias no meio de uma lista
+   comprida: a CAIXA que vai receber ganha borda tracejada, e a
+   LINHA na frente da qual a aula vai cair ganha um traço grosso
+   em cima.
+
+   ⚠️ Tracejado e não colorido: quem não distingue cor tem que
+   entender igual. E o traço em cima (não em volta) diz a coisa
+   certa — a aula entra ALI, naquela posição, e não "dentro
+   daquela aula".
+   ============================================================ */
+
+.solta-aqui {
+  outline: 2.5px dashed var(--accent, var(--navy));
+  outline-offset: -3px;
+}
+
+.solta-antes {
+  box-shadow: inset 0 3px 0 0 var(--navy);
+}
+
+/* Enquanto arrasta, o cursor combina com o que está acontecendo. */
+.linha[draggable='true']:active,
+.exercicios-do-modulo [draggable='true']:active {
+  cursor: grabbing;
+}
+
+.exercicios-do-modulo__titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 10px 20px 2px;
+}
+
+/* ============================================================
+   📌 09/09/2026 — QUANDO O MÓDULO ABRE.
+   A linha embaixo do título do módulo, na tela do curso.
+   ============================================================ */
+
+.modulo-prazo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.modulo-prazo strong {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* "prazo padrão de 180 dias" — o selo que diz que ninguém
+   escolheu aquele número. Mesma ideia do "marcada no 1º acesso"
+   da tela de Alunos: não é alerta, é procedência. Sem ele,
+   "abre aos 180 dias" pareceria uma decisão tomada. */
+.modulo-prazo__padrao {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--line);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* O aviso de que este módulo abre ANTES de um que vem antes dele
+   na lista.
+   ⚠️ Tem ÍCONE além da cor: quem não distingue cor precisa
+   enxergar o aviso igual. */
+.modulo-prazo__aviso {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--warning);
+  color: #8A5A00;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* ============================================================
+   📌 09/09/2026 — QUEM RESPONDE AS DÚVIDAS DA DISCIPLINA.
+   O selo ao lado do nome dela, na lista do módulo.
+   ============================================================ */
+
+.disc-dono {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--line);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gray);
+}

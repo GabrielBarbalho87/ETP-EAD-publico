@@ -1,0 +1,11 @@
+# Bloqueia acesso web direto a esta pasta (routes: o código que
+# atende cada tela). É uma SUBPASTA que o subdomínio nunca serve
+# por HTTP (o document root dele é backend/public), então bloquear
+# aqui NÃO afeta o site. O PHP continua lendo do disco normalmente.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

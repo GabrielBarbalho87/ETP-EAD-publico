@@ -1,0 +1,204 @@
+/* ============================================================
+   aluno-modulos.css — OS CARTÕES DE MÓDULO DA ABA "AULAS"
+   (06/11/2026)
+
+   Cópia do desenho dos cartões de módulo do Minhas Apostilas
+   (apostila.css: .apostila-card / .modulo-card__numero), com os
+   nomes deste projeto. Pedido dela: "quero que apareça igual
+   aparece no minhas apostilas".
+   ============================================================ */
+
+.modulos-dica {
+  margin: 22px 0 14px;
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.modulos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 22px;
+}
+
+/* ---------- O cartão ---------- */
+.cartao-mod {
+  /* é um <button>: zera o que o navegador põe por conta própria */
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+
+  background: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cartao-mod:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hard-sm);
+}
+.cartao-mod:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* ---------- A capa azul com o número ---------- */
+.cartao-mod__capa {
+  height: 130px;
+  background: linear-gradient(135deg, var(--navy), var(--royal));
+  border-bottom: 2.5px solid var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+/* A forma inclinada no canto, igual à do Apostilas */
+.cartao-mod__capa::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  width: 110px;
+  height: 110px;
+  background: rgba(0, 200, 90, 0.18);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  transform: rotate(18deg);
+}
+
+/* 📌 17/11/2026 — A LOGO BRANCA DA ETP DE FUNDO (pedido dela: "igual
+   é nas apostilas"). Fica atrás do número, clarinha, pra o número
+   continuar sendo o que se lê primeiro. */
+.cartao-mod__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  max-width: 170px;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cartao-mod__rotulo {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 2px;
+}
+.cartao-mod__numero {
+  position: relative;
+  z-index: 1;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: -2px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Minicurso (17/11/2026): a palavra no lugar do número ---------- */
+.cartao-mod__numero--palavra {
+  font-size: 26px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.minicursos-titulo {
+  margin: 32px 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+/* O nome do curso, em cima dos módulos: a dica logo embaixo encosta nele. */
+.modulos-titulo { margin: 24px 0 0; }
+.modulos-titulo + .modulos-dica { margin-top: 4px; }
+
+/* ---------- Nome e resumo ---------- */
+.cartao-mod__corpo {
+  padding: 16px 18px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cartao-mod__titulo {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+.cartao-mod__resumo {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* ---------- Rodapé ---------- */
+.cartao-mod__pe {
+  padding: 11px 18px;
+  border-top: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cartao-mod__conta {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* O selinho do canto (Abrir / x/y aulas / Concluído / Bloqueado) */
+.selo-mod {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1.5px solid currentColor;
+  background: rgba(13, 27, 110, 0.1);
+  color: var(--navy);
+}
+.selo-mod--andando { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
+.selo-mod--feito   { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.selo-mod--travado { background: var(--ground); color: var(--gray); }
+
+/* ---------- Módulo trancado: capa acinzentada ---------- */
+.cartao-mod--travado .cartao-mod__capa {
+  background: linear-gradient(135deg, #4b5563, #9ca3af);
+}
+
+/* ---------- Dentro do módulo: o botão de voltar ---------- */
+.modulo-aberto__topo {
+  margin-bottom: 14px;
+}
+.modulo-aberto__topo .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 480px) {
+  .modulos-grade { grid-template-columns: 1fr; }
+  .cartao-mod { box-shadow: var(--shadow-hard-sm); }
+}

@@ -1,0 +1,72 @@
+# ============================================================
+# .htaccess — Roteamento em PRODUÇÃO (Apache / ServHost / cPanel).
+# ------------------------------------------------------------
+# Pensa neste arquivo como o porteiro do prédio: ele olha o
+# endereço que a pessoa pediu e decide pra onde mandar.
+#
+# Esta pasta (backend/public) é o DOCUMENT ROOT do subdomínio
+# minhasaulas.etpeducacional.com.br. Aqui convivem, na mesma pasta:
+#   • o SITE React (index.html + assets/)  → telas do aluno e do admin
+#   • a API PHP (index.php)                → responde em /api/...
+#   • capas/                               → imagens públicas dos cursos
+#
+# Os arquivos com segredo (config, lib, routes, uploads) ficam em
+# backend/ — um nível ACIMA desta pasta. Ou seja, FORA da parte do
+# disco que o navegador consegue enxergar. Ninguém digita um endereço
+# e chega neles.
+#
+# No servidor embutido do PHP (o do seu computador) este arquivo é
+# IGNORADO — lá quem faz o roteamento é o próprio index.php.
+# ============================================================
+
+# Não deixa o Apache mostrar a lista de arquivos de uma pasta
+# quando ela não tem index. Isso é entregar o mapa da casa.
+Options -Indexes
+
+# A raiz "/" tem que abrir o SITE (index.html), não o index.php da
+# API. Sem esta linha o Apache escolhe o index.php e o aluno cai
+# numa resposta de API em vez da tela de login.
+DirectoryIndex index.html
+
+# O index.html nunca pode ser reaproveitado sem conferir com o
+# servidor. Sem isto o navegador guarda a tela antiga por horas e o
+# aluno só vê a atualização depois de apertar F5.
+# ⚠️ Esta regra nasceu de um problema REAL do Minhas Apostilas: o
+# cache de nginx do ServHost segurava o HTML antigo.
+# NÃO estender para imagens: pegaria capas/, que reusa o mesmo nome
+# de arquivo quando a capa é trocada.
+<IfModule mod_headers.c>
+    <FilesMatch "^(index\.html|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Se um dia o subdomínio não ficar na raiz, descomente e ajuste:
+    # RewriteBase /
+
+    # 0) Repassa o cabeçalho Authorization (o crachá do login) pro PHP.
+    #    No ServHost (Apache em modo CGI/FCGI) o Apache JOGA FORA esse
+    #    cabeçalho antes de entregar pro PHP. Sem esta regra, TODA
+    #    chamada logada dá "Sessão expirada" (401) e ninguém entra —
+    #    e o erro parece ser do login, não do servidor. Já aconteceu.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # 1) API: tudo que começa com /api vai pro index.php.
+    #    O index.php tira o "/api" da frente sozinho.
+    RewriteRule ^api(/.*)?$ index.php [L]
+
+    # 2) Arquivo ou pasta que EXISTE de verdade (os assets do React,
+    #    as capas, o index.html) o Apache entrega direto, sem enrolar.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3) Qualquer outro endereço pertence ao app React → entrega o
+    #    index.html e deixa o React decidir qual tela mostrar.
+    #    É isso que faz o aluno poder apertar F5 em /curso/3/aula/7
+    #    sem tomar "página não encontrada".
+    RewriteRule ^ index.html [L]
+</IfModule>

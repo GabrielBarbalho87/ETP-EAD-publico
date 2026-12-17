@@ -1,0 +1,351 @@
+/* ============================================================
+   duvidas-aluno.css — O BLOCO DE DÚVIDAS NA TELA DA AULA.
+   📌 09/09/2026, 26ª entrega.
+
+   Estas classes valem também na janela de conversa do PAINEL
+   (admin-duvidas.css repete as de mensagem de propósito: as duas
+   telas mostram a MESMA conversa, e o aluno e o professor
+   precisam estar vendo o mesmo desenho quando conversam por
+   telefone sobre ela).
+   ============================================================ */
+
+/* O convite, quando o aluno ainda não perguntou nada. Ele é o
+   conteúdo do bloco, não um "vazio" — por isso não usa o cinza
+   apagado de lista vazia. */
+.duv-vazio {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+.duv-vazio strong { color: var(--navy); }
+
+/* ---------- Uma dúvida na lista do aluno ---------- */
+.duv-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 0;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.duv-item:first-child { padding-top: 0; }
+.duv-item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.duv-item:hover .duv-item__t { color: var(--royal); }
+
+.duv-item__txt { flex: 1; min-width: 0; }
+
+.duv-item__t {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.duv-item__s {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* Passou do prazo: âmbar, não vermelho. O aluno não fez nada de
+   errado — quem está devendo é a escola. */
+.duv-item__s--tarde {
+  color: #b45309;
+  font-weight: 800;
+}
+
+/* 🔔 Chegou resposta que ele ainda não abriu (10/09/2026). Navy e
+   forte: é a notícia boa da lista, e precisa ser a primeira coisa
+   que ele lê. */
+.duv-item__s--nova {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+/* A etiqueta "nova" ao lado da dúvida — a mesma cor da bolinha
+   do menu, pra ligar uma coisa à outra. */
+.duv-nova {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warning);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Na aba "Dúvidas" a linha é um `.item` (aluno-listas.css), e a
+   etiqueta vai pro canto direito como as outras etiquetas de lá. */
+.item .duv-nova { margin-left: auto; }
+
+/* O recado que fica no lugar do botão "Encerrar dúvida" quando
+   ela já está encerrada. */
+.duv-encerrada {
+  align-self: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+/* ============================================================
+   🔔 O AVISO NA TELA DE INÍCIO (10/09/2026)
+
+   Aparece só quando tem resposta que o aluno não abriu, e leva
+   direto pra aba "Dúvidas". Âmbar como a bolinha do menu, com a
+   borda grossa e a sombra dura dos cartões da casa.
+   ============================================================ */
+.inicio-aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--navy);
+  background: rgba(245, 158, 11, 0.14);
+  border: 2.5px solid var(--navy);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.inicio-aviso__icone {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--warning);
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.inicio-aviso__txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.inicio-aviso__txt strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.inicio-aviso__txt span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.inicio-aviso__seta {
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.duv-item__seta {
+  color: var(--navy);
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+/* ---------- A conversa (as duas telas usam) ---------- */
+/* A altura é limitada e rola por dentro: sem isso, uma conversa
+   longa empurraria o campo de escrever pra fora da janela. */
+.duv-conversa {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 2px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.duv-msg {
+  padding: 10px 13px;
+  border-radius: 14px;
+  border: 2.5px solid var(--line);
+  background: var(--ground);
+  max-width: 88%;
+}
+
+/* A escola fala do outro lado e com a cor da marca. É o desenho
+   que todo mundo já lê como conversa, sem precisar de legenda. */
+.duv-msg--escola {
+  align-self: flex-end;
+  border-color: var(--navy);
+  background: rgba(26, 77, 181, 0.08);
+}
+
+.duv-msg__quem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.duv-msg__hora {
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* 🔑 `pre-wrap`: o aluno escreve em parágrafos, e sem isto o
+   texto chegaria todo grudado numa linha só.
+   `word-break` segura o link comprido que ele cola sem espaço. */
+.duv-msg__txt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ============================================================
+   📎 O ANEXO (02/10/2026) — as duas telas usam.
+   ============================================================ */
+
+/* ---------- O arquivo dentro da mensagem ---------- */
+.duv-anexo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: #fff;
+}
+
+/* Mensagem só com arquivo: sem o espaço de cima, que separava do
+   texto que não existe. */
+.duv-msg__quem + .duv-anexo { margin-top: 2px; }
+
+.duv-anexo__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: var(--navy);
+}
+
+.duv-anexo__txt { min-width: 0; }
+
+/* Nome comprido de foto de celular (IMG_20261002_143522.jpg) não
+   pode estourar o balão no celular: corta com reticências. */
+.duv-anexo__nome {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duv-anexo__tam {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.duv-anexo__acoes {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.duv-anexo__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.duv-anexo__botao:hover { background: var(--ground); }
+
+/* ---------- O "Anexar arquivo" do formulário ---------- */
+.duv-anexar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.duv-anexar__regra {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* O arquivo escolhido, antes de enviar. */
+.duv-anexar__escolhido {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  background: rgba(26, 77, 181, 0.08);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.duv-anexar__nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duv-anexar__tam {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.duv-anexar__tirar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.duv-anexar__tirar:hover { background: rgba(26, 77, 181, 0.14); }

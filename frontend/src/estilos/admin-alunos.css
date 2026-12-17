@@ -1,0 +1,196 @@
+/* ============================================================
+   admin-alunos.css — A TELA DE PRAZO DOS ALUNOS (01/09/2026)
+
+   A tela é uma lista longa que a secretaria vai ler de relance,
+   procurando UM aluno. Então o desenho tem duas prioridades:
+
+     1. o NOME grande o bastante pra achar no meio da lista;
+     2. a RÉGUA DE DATAS legível, porque é ela que denuncia uma
+        data digitada errada — mas discreta, senão a lista vira
+        um paredão de números.
+   ============================================================ */
+
+.alunos-explica {
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+/* O aviso de que esta lista não é a matrícula da escola. Fica um
+   tom abaixo: importante de ler uma vez, não toda vez. */
+.alunos-explica--fraca {
+  color: var(--gray);
+  font-size: 12.5px;
+}
+
+/* ---------- A busca ---------- */
+.alunos-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--gray);
+}
+
+.alunos-busca .input { max-width: 420px; }
+
+.alunos-resumo {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* ---------- Uma linha da lista ---------- */
+.alunos-linha {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Matrícula sem nome ainda: o aluno foi incluído na mão e nunca
+   entrou. Não é erro — é espera. Por isso cinza, não vermelho. */
+.alunos-sem-nome {
+  color: var(--gray);
+  font-weight: 700;
+}
+
+/* ---------- O prazo ---------- */
+.alunos-prazo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Sem prazo é o estado NORMAL de quem ainda não foi cadastrado —
+   e vai ser o de todo mundo no dia em que isto entrar no ar.
+   Cinza de propósito: não é pendência, é o jeito antigo. */
+.alunos-prazo--sem {
+  color: var(--gray);
+  font-weight: 600;
+}
+
+/* ---------- A régua de datas ---------- */
+/* Quebra em várias linhas no celular em vez de estourar a
+   largura: a secretaria abre isso no computador, mas o
+   coordenador confere no telefone. */
+.alunos-regua {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.alunos-regua strong {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* A mesma régua dentro da faixa verde de "salvo": ali ela é o
+   assunto principal, então ganha um pouco de corpo. */
+.alunos-regua--recado {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.alunos-regua--recado strong { color: inherit; }
+
+/* ============================================================
+   📌 01/09/2026b — A TURMA E A JANELA DE LIBERAR MÓDULO.
+   ============================================================ */
+
+/* A turma do aluno, logo abaixo da matrícula. Discreta: é
+   informação de conferência, não o assunto da linha. */
+.alunos-turma {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+/* "marcada no 1º acesso" — o selo que diz que ninguém digitou
+   aquela data. Cinza e pequeno de propósito: não é um alerta,
+   é uma procedência. */
+.alunos-auto {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--line);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gray);
+  text-transform: none;
+}
+
+/* "Tirar o prazo", dentro da janela. Separado do resto do
+   formulário por uma linha, porque é a única coisa ali que
+   desfaz em vez de salvar. */
+.alunos-tirar {
+  border-top: 2px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.link-perigo {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: #DC2626;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-perigo:hover { opacity: 0.75; }
+
+/* ---------- A lista de módulos do aluno ---------- */
+.alunos-modulos {
+  margin-top: 12px;
+  border-top: 3px solid var(--navy);
+}
+
+.alunos-modulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.alunos-modulo:last-child { border-bottom: none; }
+
+.alunos-modulo__s {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+/* As cores dizem a mesma coisa que o texto, nunca sozinhas:
+   quem não distingue cor lê o estado escrito do lado. */
+.alunos-modulo__s--liberado { color: var(--green-dark); }
+.alunos-modulo__s--aberto   { color: var(--green-dark); }
+.alunos-modulo__s--fechado  { color: var(--gray); }

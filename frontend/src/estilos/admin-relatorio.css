@@ -1,0 +1,499 @@
+/* ============================================================
+   admin-relatorio.css — O BOLETIM DA TURMA (01/09/2026c).
+
+   Este arquivo tem DUAS metades, e a segunda é a que importa:
+
+   1) a tela, com rolagem lateral pro caso de um curso com muitos
+      módulos;
+   2) 🖨️ o `@media print`, que transforma a MESMA tela na folha.
+
+   🔑 POR QUE NÃO EXISTE UMA "TELA DE IMPRESSÃO" SEPARADA:
+   porque duas telas com o mesmo conteúdo viram duas verdades. A
+   segunda deixa de ser atualizada, e um dia o papel sai com uma
+   nota diferente da tela — que é o pior defeito possível num
+   boletim. Aqui o que se vê é literalmente o que se imprime.
+   ============================================================ */
+
+.rel-filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .rel-filtros { grid-template-columns: 1fr; }
+}
+
+.rel-legenda {
+  margin: 14px 2px 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+.rel-bloco { margin-top: 16px; }
+
+/* Curso com 8 módulos não cabe na largura do celular. A tabela
+   rola SOZINHA, dentro da caixa dela — a página nunca rola de
+   lado, que é o que embaralha a leitura. */
+.rel-rolagem {
+  overflow-x: auto;
+  padding: 0 2px 4px;
+}
+
+.rel-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rel-tabela th,
+.rel-tabela td {
+  padding: 9px 10px;
+  text-align: center;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+.rel-tabela thead th {
+  border-bottom: 3px solid var(--navy);
+  vertical-align: bottom;
+}
+
+/* A coluna do aluno é a única alinhada à esquerda: é texto de
+   leitura, não número de comparação. E ela gruda na borda quando
+   a tabela rola — sem isso, rolar duas colunas pra direita faz a
+   pessoa perder de quem é a linha. */
+.rel-tabela__aluno {
+  text-align: left !important;
+  position: sticky;
+  left: 0;
+  background: var(--white);
+  min-width: 190px;
+}
+
+.rel-aluno__n {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.rel-aluno__m {
+  font-size: 11px;
+  color: var(--gray);
+  font-family: var(--mono);
+}
+
+.rel-th__t {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rel-th__s {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+  max-width: 150px;
+  white-space: normal;
+  margin: 2px auto 0;
+}
+
+.rel-th__n {
+  font-size: 10.5px;
+  color: var(--gray);
+  margin-top: 3px;
+}
+
+/* A média geral, separada por uma linha grossa: ela não é mais
+   uma coluna, é a conclusão da linha. */
+.rel-tabela__geral {
+  border-left: 3px solid var(--navy);
+  background: var(--ground);
+}
+
+/* ---------- A célula de nota ---------- */
+.rel-nota {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rel-nota__n {
+  font-weight: 800;
+  font-size: 14px;
+  font-family: var(--mono);
+}
+
+/* O "(2/5)" anda SEMPRE junto do número — é ele que separa
+   "foi mal" de "não entregou". Menor e cinza pra não competir
+   com a nota, mas nunca escondido. */
+.rel-nota__f {
+  font-size: 10.5px;
+  color: var(--gray);
+  font-family: var(--mono);
+}
+
+.rel-nota--geral .rel-nota__n { font-size: 15px; }
+
+.rel-nota--vazia { color: var(--gray); }
+
+/* A cor é REFORÇO. O número está sempre escrito do lado, e no
+   papel preto e branco ela some — por isso nada depende dela. */
+.rel-nota--alta  .rel-nota__n { color: var(--green-dark); }
+.rel-nota--media .rel-nota__n { color: #B45309; }
+.rel-nota--baixa .rel-nota__n { color: #DC2626; }
+
+/* ---------- Os exercícios fora de disciplina ---------- */
+.rel-soltos {
+  border-top: 2px solid var(--line);
+  margin-top: 6px;
+  padding: 12px 0 4px;
+}
+
+.rel-soltos__t {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 0 14px 8px;
+}
+
+/* ---------- O cabeçalho que só existe no papel ---------- */
+.rel-cabecalho { margin-bottom: 12px; }
+
+/* 📌 09/09/2026 — A LOGO NO CABEÇALHO DO RELATÓRIO.
+   Logo à esquerda, os dizeres à direita. `align-items: flex-start`
+   pra logo alinhar pelo TOPO: o bloco de texto tem três a quatro
+   linhas e centralizar deixaria a marca boiando no meio delas. */
+.rel-cabecalho__topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.rel-cabecalho__texto { min-width: 0; }
+
+/* ⚠️ `height: auto` junto com a largura: sem ele, uma folha em
+   escala reduzida (o "Ajustar à página" da caixa de impressão)
+   estica a logo. */
+.rel-logo {
+  width: 122px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.rel-cabecalho__t {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.rel-cabecalho__s {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.rel-cabecalho__d {
+  font-size: 11.5px;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* Na tela, o cabeçalho do papel não aparece: quem diz o curso e a
+   turma são os seletores. No papel eles não existem. */
+.so-no-papel { display: none; }
+
+
+/* ============================================================
+   🖨️ A FOLHA
+   ============================================================
+   Regras escritas pensando em UMA COISA: a secretaria clica em
+   "Imprimir", escolhe "Salvar como PDF" e arquiva. Então a folha
+   não pode ter menu, botão, seletor nem sombra — e não pode
+   cortar um aluno no meio da quebra de página.
+   ============================================================ */
+@media print {
+  /* ⚠️ A ORIENTAÇÃO DO PAPEL NÃO MORA AQUI, e não pode morar.
+     `@page` vale para o DOCUMENTO INTEIRO, não para o que está
+     na tela — e esta tela tem duas folhas com necessidades
+     opostas: a da turma é larga (uma coluna por módulo) e quer
+     paisagem; a de um aluno corre pra baixo e quer retrato.
+     Duas regras `@page` no mesmo arquivo não convivem: a última
+     ganha, sempre, e uma das duas folhas sairia errada.
+     👉 Quem define a orientação é o RelatorioDeNotas.jsx, que
+     mantém uma regra `@page` sozinha em sincronia com a folha
+     que está aberta. Vale também pro Ctrl+P. */
+
+  /* Fundo branco e tinta preta de verdade. Sem isto o navegador
+     imprime os cinzas do tema e a folha sai suja. */
+  :root, body {
+    background: #fff !important;
+  }
+
+  /* Some tudo o que é navegação: menu lateral, topo, botões,
+     seletores e os avisos de tela. */
+  .side,
+  .top,
+  .abrir-menu,
+  .so-na-tela,
+  .recado-erro,
+  .recado-ok,
+  .btn {
+    display: none !important;
+  }
+
+  .main,
+  .conteudo,
+  .card {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+  }
+
+  .so-no-papel { display: block !important; }
+
+  /* 📌 09/09/2026 — A LOGO TEM QUE SAIR COLORIDA NO PAPEL.
+     Por padrão o navegador "economiza tinta" e lava as cores da
+     impressão; a marca sairia cinza-clara ou quase branca. Estas
+     duas linhas pedem a cor exata, e valem só pra ela — o resto
+     da folha continua preto no branco, de propósito. */
+  .rel-logo {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* E o cabeçalho não pode ser partido pela quebra de página:
+     logo numa folha e título na seguinte é pior que não ter
+     cabeçalho nenhum.
+
+     A folga embaixo dele é maior no papel que na tela: agora que
+     a primeira tabela subiu pra folha 1, o título "Por módulo"
+     encostava nos dizeres do cabeçalho. */
+  .rel-cabecalho {
+    break-inside: avoid;
+    margin-bottom: 20px;
+  }
+
+  /* A rolagem lateral não existe no papel — ali tudo tem que
+     caber, e cabe porque a folha está deitada. */
+  .rel-rolagem {
+    overflow: visible !important;
+  }
+
+  .rel-tabela {
+    font-size: 10.5px;
+    width: 100%;
+  }
+
+  .rel-tabela th,
+  .rel-tabela td {
+    padding: 5px 6px;
+  }
+
+  /* 🔑 O "sticky" da coluna do aluno é coisa de tela. No papel ele
+     faz o nome flutuar por cima das notas. */
+  .rel-tabela__aluno {
+    position: static !important;
+    min-width: 0;
+  }
+
+  /* Nenhum aluno cortado ao meio pela quebra de página, e o
+     cabeçalho da tabela se repete em toda folha — senão a segunda
+     página vira uma grade de números sem título. */
+  .rel-tabela tr { break-inside: avoid; }
+  .rel-tabela thead { display: table-header-group; }
+
+  /* Cada quadro começa numa folha nova, MENOS O PRIMEIRO. Módulo
+     e disciplina são leituras diferentes; misturar as duas na
+     mesma página faz alguém somar a linha errada.
+
+     🪤 CORRIGIDO EM 09/09/2026 — A FOLHA 1 SAÍA EM BRANCO, com o
+     cabeçalho sozinho e a primeira tabela jogada pra folha 2.
+
+     Aqui estava `.rel-bloco { break-before: page }` mais um
+     `.rel-bloco:first-of-type { break-before: auto }` pra abrir
+     exceção ao primeiro. Só que `:first-of-type` olha o TIPO do
+     elemento (`section`), não a classe — e o primeiro `section`
+     desta tela é o cartão dos seletores, que nem sai no papel.
+     Ou seja: a exceção não casava com nada e TODO quadro pulava
+     de página, inclusive o primeiro.
+
+     👉 `.rel-bloco ~ .rel-bloco` não tem esse problema: ele lê
+     "quadro que vem DEPOIS de outro quadro", que é exatamente a
+     regra que se quer escrever. O primeiro não casa porque não
+     existe quadro nenhum antes dele. */
+  .rel-bloco ~ .rel-bloco { break-before: page; }
+
+  .card__head {
+    border: none !important;
+    padding: 0 0 6px !important;
+  }
+
+  .card__title {
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  /* As cores viram preto: economiza tinta e não muda nada, porque
+     a nota está escrita. */
+  .rel-nota--alta  .rel-nota__n,
+  .rel-nota--media .rel-nota__n,
+  .rel-nota--baixa .rel-nota__n {
+    color: #000 !important;
+  }
+
+  .rel-tabela__geral {
+    background: transparent !important;
+  }
+}
+
+/* ============================================================
+   📌 01/09/2026d — O BOLETIM DE UM ALUNO SÓ.
+
+   Aqui a folha corre PRA BAIXO, não pra o lado: é um aluno, e o
+   que interessa é a lista do que ele fez e do que deixou em
+   branco. Por isso ela imprime EM PÉ, ao contrário da folha da
+   turma — a regra de orientação está no @media print no fim.
+   ============================================================ */
+
+.bol-cabecalho {
+  border-bottom: 3px solid var(--navy);
+  padding-bottom: 10px;
+}
+
+.bol-nome {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.bol-modulo { margin-top: 14px; }
+
+.bol-modulo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bol-corpo { padding-top: 4px; }
+
+.bol-bloco {
+  border-top: 2px solid var(--line);
+  padding: 12px 0 6px;
+}
+
+.bol-bloco:first-child { border-top: none; }
+
+.bol-bloco__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bol-bloco__t {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 13.5px;
+}
+
+.bol-lista {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+/* Cada exercício numa linha, com a nota encostada na direita.
+   Os pontinhos ligam um ao outro: numa lista de 8 exercícios,
+   sem eles o olho pula de linha e lê a nota do vizinho. */
+.bol-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0 5px 14px;
+  font-size: 13px;
+}
+
+.bol-item__t {
+  color: var(--ink);
+  flex: 0 1 auto;
+}
+
+.bol-item::after {
+  content: '';
+  flex: 1 1 auto;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-3px);
+  min-width: 12px;
+}
+
+.bol-item__n {
+  font-family: var(--mono);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bol-item__max {
+  font-weight: 600;
+  color: var(--gray);
+  font-size: 11.5px;
+}
+
+/* "não fez" é a informação mais importante da folha: é o que
+   explica uma média baixa que não veio de erro. Fica em cinza,
+   não em vermelho — não entregar ainda não é uma nota ruim, é
+   uma pendência. */
+.bol-item--branco .bol-item__t { color: var(--gray); }
+
+.bol-item__branco {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--gray);
+  text-transform: none;
+}
+
+.bol-geral {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+  background: var(--ground);
+}
+
+.bol-geral__r {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+@media print {
+  /* 🔑 O boletim individual imprime EM PÉ (a folha da turma é
+     deitada). Quem troca a orientação é o JSX — ver o aviso no
+     bloco de impressão acima. */
+
+  .bol-modulo { break-inside: avoid; }
+  .bol-bloco  { break-inside: avoid; }
+  .bol-geral  { break-inside: avoid; }
+
+  .bol-geral {
+    background: transparent !important;
+    border-color: #000 !important;
+  }
+
+  .bol-item::after { border-bottom-color: #999; }
+}

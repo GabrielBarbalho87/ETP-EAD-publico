@@ -1,0 +1,103 @@
+/* ============================================================
+   admin-historico.css — 📜 A TELA "HISTÓRICO" (02/10/2026).
+   Quem mudou o quê no painel. Só o super-admin vê.
+   ============================================================ */
+
+.hist-explica {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+.hist-explica strong { color: var(--navy); }
+
+/* Os 4 filtros lado a lado no computador; no celular, 2 por linha. */
+.hist-filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px 12px;
+  align-items: end;
+}
+
+.hist-filtros .campo { margin: 0; }
+
+.hist-limpar { align-self: end; margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .hist-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hist-limpar { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Enquanto troca de página/filtro, a lista antiga fica apagada em
+   vez de sumir: a tela não pula. */
+.hist-lista--carregando { opacity: 0.5; }
+
+/* O dia, uma vez em cima de cada grupo. */
+.hist-dia {
+  padding: 8px 16px;
+  background: var(--ground);
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: 0.03em;
+}
+
+.hist-linha {
+  display: flex;
+  gap: 14px;
+  padding: 11px 16px;
+  border-bottom: 2px solid var(--line);
+}
+
+.hist-hora {
+  flex-shrink: 0;
+  width: 42px;
+  padding-top: 1px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+.hist-txt { flex: 1; min-width: 0; }
+
+.hist-acao {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.hist-acao strong { color: var(--navy); font-weight: 800; }
+
+.hist-detalhe {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  word-break: break-word;
+}
+
+.hist-quem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.hist-paginas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+}

@@ -1,0 +1,72 @@
+/* ============================================================
+   admin-notas.css — AS TELAS DE NOTA.
+
+   O medidor de acerto por pergunta e as listas já vêm do
+   admin.css. Aqui fica só o resumo de cima.
+   ============================================================ */
+
+.notas-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Cada número grande num cartão próprio. São os dois números que
+   a coordenação olha primeiro ao abrir a tela: quantos
+   responderam e como a turma foi. */
+.notas-numero {
+  background: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 14px 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+}
+
+.notas-numero__n {
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.notas-numero__r {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* ============================================================
+   📌 01/09/2026e — LOCALIZAR O ALUNO NA LISTA DA TURMA.
+
+   Esta lista sai ordenada por NOTA — ótimo pra ver como a turma
+   foi, péssimo pra achar UMA pessoa, porque a posição dela
+   depende justamente da nota que ninguém sabe antes de procurar.
+
+   O visual é o MESMO da busca da tela de Alunos (lupa + campo),
+   de propósito: são a mesma ação, e duas caras diferentes pra
+   mesma coisa fazem a pessoa hesitar.
+   ============================================================ */
+.notas-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 4px;
+  color: var(--gray);
+}
+
+.notas-busca .input { max-width: 420px; }
+
+/* "3 de 28 aluno(s)" enquanto filtra. Sem este aviso, a lista
+   curta parece a turma inteira e alguém conclui que só três
+   responderam o exercício. */
+.notas-achados {
+  padding: 6px 16px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+}

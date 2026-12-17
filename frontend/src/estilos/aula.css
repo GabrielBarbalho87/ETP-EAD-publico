@@ -1,0 +1,795 @@
+/* ============================================================
+   aula.css — A TELA DE ASSISTIR.
+
+   Três pedidos dela mandam neste arquivo:
+
+   1. "O vídeo no mobile está pequeno, quero aumentar, pro aluno
+       não precisar de tela cheia"
+      → no celular o vídeo vai de BEIRADA A BEIRADA, sem margem
+        lateral e sem barra de topo. O voltar flutua por cima.
+
+   2. "No mobile na parte da aula eu não quero muitas informações"
+      → só três coisas, nesta ordem: o vídeo, o material de apoio
+        e o exercício. A lista "próxima aula" foi REMOVIDA de
+        propósito: ela já está na tela do curso, a um toque.
+
+   3. Ao GIRAR o celular, o player toma a tela sozinho.
+      → foi a resposta honesta pro item 1: em pé, 16:9 limita o
+        ganho a ~12%, porque a altura sai da largura. Deitado, o
+        vídeo fica ~4x maior. E sem precisar apertar nada.
+   ============================================================ */
+
+/* ============================================================
+   A GRADE DA TELA
+
+   Até 1199px de largura ela é UMA COLUNA SÓ — exatamente como a
+   tela sempre foi. A lateral nem é desenhada (o React não monta),
+   então não existe nada escondido ocupando lugar.
+   ============================================================ */
+
+.aula-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aula-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  /* min-width: 0 é o que deixa a coluna do vídeo ENCOLHER dentro
+     da grade. Sem isso, um título comprido de aula esticaria a
+     coluna e espremeria a lateral até sumir. */
+  min-width: 0;
+}
+
+/* ============================================================
+   💻 NO COMPUTADOR: O VÍDEO GRANDE
+
+   As outras telas do aluno são listas, e lista com linha muito
+   comprida cansa de ler — por isso elas param em 720px.
+
+   A tela da AULA é o contrário: o vídeo é o conteúdo, e ele
+   precisa de largura. Aqui a página vai bem mais longe.
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .aula-tela .aluno-corpo {
+    /* 1180px dá um vídeo de ~660px de altura em 16:9 — grande de
+       verdade, e ainda sobra respiro nas laterais numa tela
+       comum de notebook.
+       (As outras telas do aluno continuam em 720px.) */
+    max-width: 1180px;
+  }
+
+  /* ----------------------------------------------------------
+     O TETO DE ALTURA.
+
+     Num monitor alto, um vídeo de 1180px de largura passaria de
+     660px de altura e o aluno teria que ROLAR A PÁGINA pra ver
+     o rodapé do próprio vídeo — justamente onde ficam os
+     controles. Ruim.
+
+     A conta: o vídeo é 16:9, então pra ele ter no máximo 72% da
+     altura da janela, a largura tem que ser no máximo
+     72vh × 16 ÷ 9. Limitar a LARGURA (e não a altura) é o que
+     funciona de verdade, porque é da largura que o aspect-ratio
+     deriva a altura.
+     ---------------------------------------------------------- */
+  .aula-tela .player {
+    max-width: calc(72vh * 16 / 9);
+    margin-left: auto;
+    margin-right: auto;
+
+    /* A largura da página continua valendo como limite: em tela
+       baixa e larga quem manda é o 1180px acima. */
+    width: 100%;
+  }
+
+  .aula-tela .player__info { padding: 18px 22px; }
+
+  /* O material de apoio e o exercício acompanham a largura do
+     player, pra tela não ficar desalinhada. */
+  .aula-tela .aula-conteudo {
+    max-width: calc(72vh * 16 / 9);
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+/* ============================================================
+   🗂️ A LATERAL DO CURSO (26/08/2026)
+
+   Pedido dela: "quero que ao lado direito da tela apareça o
+   acompanhamento dos módulos, as caixinhas de cada módulo e as
+   aulas igual tem na aba aulas".
+
+   Ela só entra a partir de 1200px. Abaixo disso a conta não
+   fecha: tirando os ~340px da lateral, o vídeo ficaria menor do
+   que é hoje — e o vídeo é o conteúdo da tela. Num notebook
+   comum (1366px) sobra folga pros dois.
+
+   ⚠️ Esta largura é a MESMA do TELA_LARGA no Aula.jsx. Mudou
+   aqui, muda lá.
+   ============================================================ */
+
+@media (min-width: 1200px) {
+  .aula-tela .aluno-corpo {
+    /* Mais largo que os 1180px de antes, justamente pra a
+       lateral entrar sem comer o vídeo. */
+    max-width: 1500px;
+  }
+
+  .aula-grade {
+    display: grid;
+
+    /* A lateral acompanha a tela (26%), mas nunca fica estreita
+       demais pro título da aula caber, nem larga demais a ponto
+       de virar a dona da tela. */
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 26%, 360px);
+    gap: 18px;
+
+    /* start = a lateral não estica pra acompanhar a altura do
+       vídeo; ela tem a altura do conteúdo dela. */
+    align-items: start;
+  }
+
+  /* ----------------------------------------------------------
+     A lateral ROLA POR DENTRO, e fica grudada abaixo do
+     cabeçalho.
+
+     É isso que deixa o vídeo parado no lugar enquanto o aluno
+     procura a próxima aula numa trilha de 40 aulas. Se a lateral
+     rolasse junto com a página, ele perderia o vídeo de vista.
+     ---------------------------------------------------------- */
+  .aula-lado {
+    position: sticky;
+    top: 72px;                         /* a altura do cabeçalho */
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+
+    /* A sombra dura dos cartões cai pra DIREITA. Sem esta folga,
+       a caixa que rola cortaria a sombra no meio. */
+    padding-right: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* O cabecinho da lateral: nome do curso e quanto já andou. */
+  .lado-cab {
+    background: var(--white);
+    border: var(--bold-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-hard-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lado-cab__t {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .lado-cab__s {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray);
+    font-family: var(--mono);
+  }
+
+  /* ----------------------------------------------------------
+     A TRILHA EM VERSÃO ESTREITA.
+
+     É o MESMO componente da aba Aulas — aqui só encolhem os
+     espaços e as letras. Nada de cor, borda ou peso de fonte
+     muda: continua sendo o mesmo desenho, de perto.
+     ---------------------------------------------------------- */
+  .trilha-mods--compacta { gap: 12px; }
+
+  .trilha-mods--compacta .card__body { padding: 12px 14px; }
+
+  .trilha-mods--compacta .modulo-cab {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .trilha-mods--compacta .modulo-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .trilha-mods--compacta .modulo-t { font-size: 13px; }
+  .trilha-mods--compacta .modulo-s { font-size: 11px; }
+
+  .trilha-mods--compacta .trilha__item {
+    grid-template-columns: 26px 1fr;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  /* O fio precisa acompanhar a bolinha menor: ele sai do centro
+     dela (26 ÷ 2 − 1,5) e começa logo abaixo. */
+  .trilha-mods--compacta .trilha__item::before {
+    left: 11.5px;
+    top: 28px;
+  }
+
+  .trilha-mods--compacta .trilha__ponto {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .trilha-mods--compacta .trilha__nome { font-size: 12.5px; }
+  .trilha-mods--compacta .trilha__sub  { font-size: 10.5px; gap: 6px; }
+
+  .trilha-mods--compacta .trava { padding: 10px 12px; }
+
+  /* A disciplina na lateral: mesma hierarquia, tudo menor. Sem
+     isto o quadradinho da disciplina ficaria quase do tamanho do
+     do módulo dentro de uma coluna estreita, e os dois níveis
+     virariam um só. */
+  .trilha-mods--compacta .disc {
+    padding-left: 10px;
+    margin-bottom: 14px;
+  }
+
+  .trilha-mods--compacta .disc__cab { gap: 8px; margin-bottom: 8px; }
+
+  .trilha-mods--compacta .disc__n {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    border-width: 2px;
+  }
+
+  .trilha-mods--compacta .disc__t { font-size: 12px; }
+  .trilha-mods--compacta .disc__s { font-size: 10.5px; }
+  .trilha-mods--compacta .disc__travada { font-size: 11px; padding: 7px 9px; }
+
+  /* 📌 03/09/2026 — o exercício embaixo da aula também na lateral.
+     ⚠️ Ele PRECISA encolher aqui: a coluna tem ~300px e a trilha
+     inteira já disputa espaço com o vídeo. No tamanho da aba Aulas,
+     um módulo de 8 aulas com 8 exercícios dobraria a altura da
+     lateral e o aluno passaria a rolar pra achar a próxima aula. */
+  .trilha-mods--compacta .trilha__exs { gap: 5px; margin-top: 6px; }
+  .trilha-mods--compacta .trilha__ex { padding: 5px 8px; gap: 7px; }
+  .trilha-mods--compacta .trilha__ex-nome { font-size: 11.5px; }
+  .trilha-mods--compacta .trilha__ex-sub  { font-size: 10px; }
+
+  .trilha-mods--compacta .trilha__ex-icone {
+    width: 19px;
+    height: 19px;
+  }
+
+  .trilha-mods--compacta .revisao { margin-top: 12px; padding-top: 10px; }
+
+  /* ----------------------------------------------------------
+     ONDE O ALUNO ESTÁ AGORA.
+
+     Duas marcas, e as duas de graça em preto e branco (não
+     dependem de enxergar cor): o cartão do módulo ganha a sombra
+     cheia, e a linha da aula que está tocando ganha um fundo
+     claro com uma faixa na lateral.
+     ---------------------------------------------------------- */
+  .trilha-mods--compacta .card--modulo-agora {
+    box-shadow: var(--shadow-hard);
+  }
+
+  /* ⚠️ O realce vai no TEXTO, não no item inteiro. O item é quem
+     desenha o fio da trilha (um ::before em posição absoluta) —
+     mexer no espaçamento dele deslocaria o fio e a bolinha, e a
+     trilha ficaria torta justo na aula em destaque. */
+  .trilha__item--tocando .trilha__texto {
+    background: rgba(0, 200, 90, 0.14);
+    border-radius: 10px;
+    padding: 4px 8px 5px;
+    margin: -1px -8px 0;
+  }
+
+  .trilha__item--tocando .trilha__nome { color: var(--royal); }
+}
+
+/* ============================================================
+   O PLAYER
+   ============================================================ */
+
+.player {
+  background: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.player__video {
+  /* 16/9 é a proporção do vídeo. Reservar o espaço ANTES de ele
+     carregar evita o "pulo" da página quando o vídeo aparece. */
+  aspect-ratio: 16 / 9;
+  background: #0A0E1A;
+  position: relative;
+  width: 100%;
+}
+
+.player__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ------------------------------------------------------------
+   🎬 A TAMPA INVISÍVEL
+
+   Um retângulo transparente sobre a FAIXA DE CIMA do player.
+   Serve pra bloquear o clique no título do vídeo e no logo do
+   YouTube — que levam o aluno pra fora, pro youtube.com.
+
+   Por que não desenhar controles nossos e resolver de vez?
+   Porque o botão de tela cheia que a gente desenha NÃO FUNCIONA
+   NO IPHONE (o Safari não põe em tela cheia um iframe). Como ela
+   perguntou explicitamente se o aluno consegue tela cheia no
+   celular, os controles do YouTube ficaram — e a tampa cobre o
+   que eles têm de ruim.
+
+   ⚠️ Ela cobre SÓ o topo. Os controles de baixo (play, tempo,
+   volume, tela cheia) continuam livres, e o meio também, senão
+   o aluno não conseguiria dar play tocando na tela.
+   ------------------------------------------------------------ */
+.player__tampa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  /* Alto o bastante pra cobrir o título e o logo, baixo o
+     bastante pra não alcançar o meio do vídeo. */
+  height: 62px;
+
+  /* Transparente, mas ainda assim "sólida" pro clique. */
+  background: transparent;
+  z-index: 2;
+
+  /* O cursor não vira mãozinha: nada aqui é clicável mesmo. */
+  cursor: default;
+}
+
+.player__info {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player__titulo {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.player__linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.player__dur { font-family: var(--mono); }
+
+/* ============================================================
+   MATERIAL DE APOIO
+
+   O "espaço do professor": a lista de coisas pra consultar que
+   ele citou na aula. Link e PDF misturados, na ordem que ele
+   escolheu. Se ele não cadastrou nada, o bloco nem aparece.
+   ============================================================ */
+
+.apoio__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--line);
+
+  /* Cada item é um link/botão, mas tem que continuar parecendo
+     uma linha de lista. */
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.apoio__item:first-child { padding-top: 0; }
+.apoio__item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.apoio__item:hover .apoio__t { color: var(--royal); }
+
+.apoio__icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 2.5px solid var(--navy);
+  background: rgba(26, 77, 181, 0.12);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Arquivo ganha fundo âmbar: dá pra separar link de PDF de
+   relance, sem precisar ler. */
+.apoio__icone--pdf { background: rgba(245, 158, 11, 0.2); }
+
+/* min-width:0 é o que permite o texto comprido ser cortado com
+   "…" em vez de empurrar a seta pra fora da tela. */
+.apoio__txt { flex: 1; min-width: 0; }
+
+.apoio__t {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.apoio__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+  font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apoio__seta { color: var(--navy); flex-shrink: 0; }
+
+/* ------------------------------------------------------------
+   📌 09/09/2026 — O PDF: VER E BAIXAR, LADO A LADO.
+
+   A linha tem DUAS ações, e as duas são botões com a palavra
+   escrita. A primeira versão tinha só o "baixar" como botão e o
+   "ver" escondido no nome do arquivo — e o resultado foi
+   exatamente o previsível: quem queria ver clicou no ícone de
+   baixar, porque era o único botão à vista.
+
+   ⚠️ A linha aqui é uma <div>, não um <a>: os links moram DENTRO
+   dela. Link dentro de link é HTML inválido.
+   ------------------------------------------------------------ */
+.apoio__item--duplo {
+  gap: 0;
+  /* No celular estreito os botões descem pra segunda linha em vez
+     de espremer o nome do arquivo até ele sumir. */
+  flex-wrap: wrap;
+}
+
+/* Tocar no nome também abre — atalho pra quem já pegou o jeito.
+   Ocupa o espaço que sobra, então o alvo do dedo é generoso. */
+.apoio__abrir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.apoio__item--duplo:hover .apoio__t { color: var(--royal); }
+
+.apoio__acoes {
+  display: flex;
+  gap: 8px;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+/* Os dois botões são IGUAIS de propósito: nenhum dos dois é "o
+   principal". Ver e baixar são escolhas do aluno, não um caminho
+   certo e um desvio.
+
+   `min-height: 40px` é o tamanho mínimo de alvo de toque — abaixo
+   disso, no celular, o dedo erra de botão. */
+.apoio__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 11px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.apoio__botao:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* Tela bem estreita: os botões ganham a linha inteira, alinhados
+   à direita. Espremidos ao lado de um título comprido, eles
+   virariam duas fatias sem palavra legível. */
+@media (max-width: 420px) {
+  .apoio__acoes {
+    width: 100%;
+    margin: 10px 0 0;
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================================
+   O EXERCÍCIO
+   ============================================================ */
+
+.exercicio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.exercicio__icone {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid var(--navy);
+  background: rgba(0, 200, 90, 0.16);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--navy);
+}
+
+.exercicio__txt { flex: 1; min-width: 200px; }
+
+.exercicio__t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.exercicio__s {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+}
+
+/* O aviso de que este exercício segura o que vem depois
+   (01/09/2026). Âmbar, não vermelho: é uma etapa que falta, não
+   um erro que o aluno cometeu. */
+.exercicio__trava {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+/* ============================================================
+   📱 NO CELULAR: O VÍDEO DE BEIRADA A BEIRADA
+
+   Pedido dela: "o vídeo no mobile está pequeno, quero aumentar,
+   pro aluno não precisar de tela cheia".
+
+   Aqui o player perde a borda, a sombra e o arredondado, e
+   escapa da margem lateral da página — ele vira o topo da tela.
+   ============================================================ */
+
+@media (max-width: 767px) {
+  /* Some com o cabeçalho branco: nesta tela o vídeo é o topo. */
+  .aula-tela .aluno-topo { display: none; }
+
+  .aula-tela .aluno-corpo {
+    padding: 0 0 14px;
+    gap: 14px;
+  }
+
+  .aula-tela .player {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* O resto do conteúdo continua com margem — só o vídeo escapa. */
+  .aula-tela .aula-conteudo {
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* O voltar flutua por cima do vídeo, no cantinho. */
+  .aula-voltar-flutuante {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 2.5px solid var(--white);
+
+    /* Fundo escuro semitransparente: o botão precisa aparecer
+       tanto em cena clara quanto escura do vídeo. */
+    background: rgba(10, 14, 26, 0.55);
+    color: var(--white);
+
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+}
+
+/* No computador o botão flutuante não existe — lá tem o
+   cabeçalho normal com a seta de voltar. */
+@media (min-width: 768px) {
+  .aula-voltar-flutuante { display: none; }
+}
+
+/* ============================================================
+   🔄 CELULAR DEITADO: O VÍDEO TOMA A TELA
+
+   Esta é a resposta de verdade pro "quero o vídeo maior".
+   Em pé, 16:9 limita o ganho a uns 12% — é o teto da matemática,
+   porque a altura sai da largura. Deitado, o mesmo vídeo fica
+   umas 4 vezes maior. E o aluno não precisa apertar nada: basta
+   virar o aparelho.
+
+   A regra pega tela DEITADA e BAIXA (até 500px de altura), que
+   é celular virado. Um notebook é largo mas alto, então não cai
+   aqui — senão a tela do computador viraria só vídeo.
+   ============================================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .aula-tela .player {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: #000;
+
+    display: flex;
+    align-items: center;
+  }
+
+  .aula-tela .player__video {
+    width: 100%;
+
+    /* "auto" desmancha a reserva de 16:9 e deixa o vídeo usar
+       toda a altura disponível do aparelho deitado. */
+    aspect-ratio: auto;
+    height: 100vh;
+  }
+
+  /* Deitado, o texto embaixo do vídeo não cabe nem faz falta:
+     quem virou o celular quer assistir. */
+  .aula-tela .player__info,
+  .aula-tela .aula-conteudo,
+  .aula-tela .aluno-topo,
+  .aula-tela .aluno-nav {
+    display: none;
+  }
+}
+
+/* ============================================================
+   O AVISO DE "MÓDULO DESTRAVADO"
+
+   Quando a aula que o aluno acabou de assistir foi a última do
+   módulo, o próximo abre NA HORA (decisão dela: automático, "pra
+   não atrapalhar os estudos do aluno"). Este aviso é o que conta
+   isso pra ele — senão a liberação aconteceria em silêncio.
+   ============================================================ */
+
+.destravou {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 200, 90, 0.16);
+  border: 2.5px solid var(--navy);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.destravou__icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 2.5px solid var(--navy);
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.destravou__t {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.destravou__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* ============================================================
+   📓 O CADERNO DO ALUNO (02/09/2026)
+
+   A caixa de anotação da aula. Fica DEPOIS do exercício, por
+   decisão dela: ela é alta, e acima do exercício empurraria o
+   botão "Responder" pra fora da tela no celular — que é o mesmo
+   motivo pelo qual a lista de próximas aulas saiu daqui.
+   ============================================================ */
+
+.caderno .card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* O aviso de "salvo" / "salvando…". Pequeno e do lado do título:
+   ele precisa estar visível o tempo todo (é o que substitui o
+   botão de salvar), mas não pode competir com a anotação. */
+.caderno__estado {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.caderno__estado--salvo { color: var(--green-dark); }
+.caderno__estado--erro  { color: #DC2626; }
+
+.caderno__caixa {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.55;
+  /* A caixa é pra escrever texto corrido: fonte de leitura, não a
+     mono dos campos de código do painel. */
+  font-family: var(--font);
+}
+
+.caderno__dica {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gray);
+}

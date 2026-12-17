@@ -1,0 +1,168 @@
+/* ============================================================
+   aluno-inicio.css — A PÁGINA INICIAL DO ALUNO.
+
+   Só o que é desta tela. A moldura vem do aluno.css e o cartão,
+   o botão e a barrinha vêm do componentes.css / aluno.css.
+   ============================================================ */
+
+/* ============================================================
+   O DESTAQUE — "continue de onde parou"
+
+   É navy cheio, e é o único elemento assim na tela: quando tudo
+   tem o mesmo peso, nada tem. Este é o botão que a pessoa vem
+   apertar, então ele ganha a cor mais forte da marca.
+   ============================================================ */
+
+.inicio-destaque {
+  background: var(--navy);
+  color: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard);
+  padding: 18px;
+}
+
+.inicio-destaque__etiqueta {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.inicio-destaque__t {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.inicio-destaque__s {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   COMO ESTOU INDO
+   ============================================================ */
+
+.inicio-progresso {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.inicio-progresso strong {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.inicio-numeros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.inicio-numero {
+  background: var(--ground);
+  border: 2.5px solid var(--navy);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.inicio-numero__n {
+  display: block;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.inicio-numero__r {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   OS ATALHOS
+
+   Um por linha no celular, dois por linha no computador — onde
+   sobra largura, uma coluna só deixa a tela vazia à direita.
+   ============================================================ */
+
+.atalhos {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .atalhos { grid-template-columns: 1fr 1fr; }
+}
+
+.atalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+
+  background: var(--white);
+  border: var(--bold-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-hard-sm);
+  padding: 13px 14px;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+.atalho:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.atalho__icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--green);
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--navy);
+}
+
+.atalho__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atalho__t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.atalho__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+}

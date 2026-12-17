@@ -1,0 +1,167 @@
+/* ============================================================
+   admin-copiar.css — A JANELA DE COPIAR O MÓDULO PRA OUTRA
+   UNIDADE.
+
+   Usa as mesmas peças do resto do painel (bordas grossas, sombra
+   dura, o azul da ETP). Nada de estilo novo aqui: só o arranjo
+   que esta janela precisa.
+   ============================================================ */
+
+/* ---------- O QUE VAI JUNTO ---------- */
+.copiar-resumo {
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  background: var(--ground);
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+
+.copiar-resumo__titulo,
+.copiar-lista__titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.copiar-resumo__itens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Cada número do resumo numa etiqueta própria: lidos de relance,
+   é o que diz o tamanho do que está sendo mandado. */
+.copiar-peca {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.copiar-peca strong { font-weight: 800; }
+
+.copiar-nota {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--gray);
+  line-height: 1.45;
+}
+
+.copiar-nota--forte { color: var(--ink); }
+
+/* ---------- A LISTA DE DESTINOS ---------- */
+.copiar-lista {
+  margin-top: 20px;
+  border-top: 3px solid var(--navy);
+  padding-top: 12px;
+}
+
+.copiar-destino {
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--white);
+}
+
+/* A unidade marcada muda de cara: quem está copiando precisa ver
+   de longe pra onde vai, sem ter que conferir caixinha por
+   caixinha antes de clicar no botão. */
+.copiar-destino--on {
+  box-shadow: var(--shadow-hard-sm);
+  background: #F7F9FF;
+}
+
+.copiar-destino__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+
+.copiar-check {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--navy);
+  cursor: pointer;
+  flex: none;
+}
+
+.copiar-destino__nome {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* Aviso de que a unidade já tem um módulo com este título. Não é
+   erro nem bloqueio — é o alerta de que a cópia vai ser pulada. */
+.copiar-selo {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--warning);
+  color: #92400E;
+  background: #FFFBEB;
+}
+
+.copiar-destino__curso {
+  margin: 10px 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* O seletor desligado fica visivelmente desligado: assim ninguém
+   tenta escolher o curso antes de marcar a unidade. */
+.copiar-destino__curso select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- O RECIBO ---------- */
+.copiar-recibo {
+  margin-top: 18px;
+  border-top: 3px solid var(--navy);
+  padding-top: 12px;
+}
+
+.copiar-recibo__linha {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--line);
+  color: var(--green-dark);
+}
+
+.copiar-recibo__linha:last-child { border-bottom: none; }
+
+/* Quem não foi copiado aparece em cor de aviso, com o motivo
+   escrito do lado — nunca some da lista em silêncio. */
+.copiar-recibo__linha--nao { color: #92400E; }
+
+.copiar-recibo__linha .linha__t { color: var(--ink); }
+
+/* ---------- O RODAPÉ ---------- */
+.copiar-rodape {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.copiar-rodape .btn { flex: none; }
+
+@media (max-width: 620px) {
+  .copiar-rodape { flex-direction: column; align-items: stretch; }
+  .copiar-destino__curso { margin-left: 0; }
+}

@@ -1,0 +1,591 @@
+/* ============================================================
+   admin-banco.css — O BANCO DE QUESTÕES DO MÓDULO.
+
+   As perguntas em si (cartão, alternativa, bolinha da certa) já
+   vêm do admin-exercicio.css, porque são o MESMO editor. Aqui
+   fica só o que é do banco: o número grande em cima e a lista
+   dos exercícios que sorteiam daqui.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   O CARTÃO DE CIMA — "você tem N perguntas".
+
+   O número vem grande e sozinho de propósito: é a única coisa
+   que o professor precisa olhar pra saber se o banco está bom.
+   Um banco de 4 e um de 40 mudam completamente a experiência do
+   aluno, e essa diferença tem que saltar aos olhos.
+   ------------------------------------------------------------ */
+.banco-explica {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  background: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard);
+  padding: 18px 22px;
+}
+
+.banco-explica__numero {
+  flex: none;
+  min-width: 74px;
+  text-align: center;
+
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.banco-explica__texto strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.banco-explica__texto p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+/* ------------------------------------------------------------
+   QUEM SORTEIA DAQUI
+
+   Sem esta lista, o professor não teria como saber que mexer no
+   banco muda a prova de três exercícios ao mesmo tempo.
+   ------------------------------------------------------------ */
+.banco-usam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banco-usam li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.banco-usam a {
+  font-weight: 700;
+  color: var(--royal);
+  text-decoration: none;
+}
+
+.banco-usam a:hover {
+  text-decoration: underline;
+}
+
+.banco-usam__qtd {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   No celular o número grande em cima ocuparia meia tela ao lado
+   do texto. Empilha.
+   ------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .banco-explica {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .banco-explica__numero {
+    min-width: 0;
+    text-align: left;
+    font-size: 38px;
+  }
+}
+
+/* ------------------------------------------------------------
+   "NINGUÉM ESTÁ USANDO ESTAS PERGUNTAS AINDA"
+
+   O erro mais provável desta tela é cadastrar o banco inteiro e
+   achar que acabou. Este bloco tem que doer um pouco na vista —
+   borda âmbar, não o cinza dos outros cartões — senão ele vira
+   mais um parágrafo que ninguém lê.
+   ------------------------------------------------------------ */
+.banco-alerta {
+  border-color: var(--warning);
+}
+
+.banco-alerta .card__head {
+  background: #FFF8EC;
+}
+
+.banco-alerta .card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #92400E;
+}
+
+.banco-alerta__texto {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* Nesta lista cada linha tem nome + botão, então o nome pode
+   quebrar em duas linhas e o botão não pode encolher. */
+.banco-alerta .banco-usam li {
+  gap: 14px;
+}
+
+.banco-alerta .banco-usam li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.banco-alerta .banco-usam .btn {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .banco-alerta .banco-usam li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   O PAINEL "QUANTAS PERGUNTAS CADA AULA TEM"
+
+   A aula SEM pergunta e o que precisa saltar aos olhos: e ela
+   que faz o exercicio do aluno abrir vazio. Por isso a linha
+   vazia vem tracejada e em ambar, e nao apagada em cinza —
+   cinza le-se como "desligado", e nao e isso, e "faltando".
+   ------------------------------------------------------------ */
+.banco-aulas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banco-aulas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.banco-aulas__n {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+.banco-aulas--vazia {
+  border-style: dashed;
+  border-color: var(--warning);
+  background: #FFFBF2;
+}
+
+.banco-aulas--vazia .banco-aulas__n { color: #92400E; }
+
+/* ------------------------------------------------------------
+   OS BLOCOS DE PERGUNTA, UM POR AULA
+
+   Cada aula e uma sanfona. Antes havia um fio vertical amarrando
+   as perguntas ao titulo; saiu quando os blocos passaram a abrir
+   e fechar, porque a caixa desenhada ja faz esse trabalho e as
+   duas linhas ficavam competindo.
+   ------------------------------------------------------------ */
+.banco-bloco {
+  display: flex;
+  flex-direction: column;
+
+  /* Espaco de respiro entre uma aula e a proxima. */
+  margin-top: 10px;
+
+  /* O ancoradouro do "ir para a aula": sem isto o cabecalho para
+     colado no topo da janela e some atras da barra do painel. */
+  scroll-margin-top: 12px;
+}
+
+.banco-bloco__titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.banco-bloco__n {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .banco-bloco__cabeca {
+    /* No celular titulo + contagem nao cabem lado a lado. */
+    flex-wrap: wrap;
+  }
+
+  .banco-bloco__corpo {
+    padding: 12px 10px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ABRIR / FECHAR CADA AULA  (pedido dela, 19/08/2026:
+   "fica muito poluido quando lancar todas as questoes")
+
+   Tudo nasce FECHADO. O cabecalho inteiro e o botao — alvo
+   grande, que funciona no celular e no teclado; um triangulozinho
+   de 12px seria um alvo cruel pra secretaria no celular.
+   ------------------------------------------------------------ */
+.banco-bloco__cabeca {
+  /* Vira botao: tira a cara de botao do navegador e mantem a
+     nossa. */
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.banco-bloco__cabeca:hover {
+  border-color: var(--navy);
+}
+
+/* Aberto, o cabecalho encosta no conteudo: mesma cor de borda e
+   cantos de baixo retos, pra ler como UMA peca so e nao como
+   duas caixas empilhadas por acaso. */
+.banco-bloco--aberto .banco-bloco__cabeca {
+  border-color: var(--navy);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.banco-bloco__seta {
+  flex: none;
+  color: var(--navy);
+  transition: transform 0.15s ease;
+}
+
+.banco-bloco__seta--aberta {
+  transform: rotate(180deg);
+}
+
+/* O titulo empurra a contagem pra direita. */
+.banco-bloco__titulo {
+  flex: 1;
+  min-width: 0;
+}
+
+.banco-bloco__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  border: 1.5px solid var(--navy);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 14px;
+}
+
+/* O painel de cima leva ate a aula. Botao, e nao link, porque ele
+   tambem ABRE o bloco — rolar ate um bloco fechado faria a pessoa
+   achar que a aula sumiu. */
+.banco-aulas button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--royal);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.banco-aulas button:hover { text-decoration: underline; }
+
+/* ============================================================
+   SUBIR AS QUESTÕES DE UM ARQUIVO DO WORD (21/08/2026)
+
+   Pedido da direção: o professor escreve a prova no Word, como
+   já faz, e sobe o arquivo em vez de digitar tudo de novo aqui
+   dentro. Estas regras são do atalho na tela e da janela de
+   conferência.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   O ATALHO, em cima de tudo.
+
+   Fica ANTES da lista de perguntas de propósito: quem chega
+   nesta tela com 40 questões prontas num arquivo não pode ter
+   que rolar até o fim pra descobrir que não precisa digitar.
+   ------------------------------------------------------------ */
+.banco-word {
+  border-color: var(--royal);
+}
+
+.banco-word__corpo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.banco-word__corpo > div {
+  flex: 1 1 260px;
+}
+
+.banco-word__corpo strong {
+  color: var(--navy);
+  font-size: 1.02rem;
+}
+
+/* No celular o botão vira largura inteira: um botão espremido
+   ao lado de duas linhas de texto é alvo ruim com o polegar. */
+@media (max-width: 560px) {
+  .banco-word__corpo .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------
+   A JANELA — passo 1: escolher o arquivo
+   ------------------------------------------------------------ */
+
+/* O convite pra baixar o modelo. Vem antes do campo de arquivo
+   porque quem segue o modelo tem leitura quase perfeita, e quem
+   manda um arquivo de qualquer jeito vai ter trabalho depois. */
+.importar-modelo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  background: var(--ground);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.importar-modelo > div {
+  flex: 1 1 220px;
+}
+
+.importar-modelo strong {
+  color: var(--navy);
+}
+
+/* ------------------------------------------------------------
+   A JANELA — passo 2: o que o sistema entendeu
+   ------------------------------------------------------------ */
+
+/* O placar. Mesmo espírito do número grande lá de cima: o
+   professor precisa ver "38" antes de ler qualquer outra coisa. */
+.importar-placar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  background: var(--ground);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.importar-placar__numero {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.importar-placar strong {
+  color: var(--ink);
+}
+
+/* Quantas caíram em cada aula. É a conferência mais rápida que
+   existe aqui: "mandei o arquivo da aula 2 e caiu tudo na 1". */
+.importar-aulas {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.importar-aulas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+}
+
+.importar-aulas strong {
+  color: var(--navy);
+}
+
+/* Os avisos — o coração da conferência. Cor de atenção, não de
+   erro: nada aqui quebrou, mas nada aqui pode ser ignorado. */
+.importar-avisos {
+  border: 1.5px solid var(--warning);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: #FFFBEB;
+}
+
+.importar-avisos__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.importar-avisos ul,
+.importar-avisos__lista {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.importar-avisos .btn {
+  margin-top: 10px;
+}
+
+/* A espiada nas primeiras perguntas. Serve pra dar confiança
+   antes de aceitar 40 de uma vez — ler três é rápido. */
+.importar-espiada {
+  border-top: 1.5px solid var(--line);
+  padding-top: 14px;
+}
+
+.importar-espiada__item {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.importar-espiada__enunciado {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.importar-espiada ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.importar-espiada li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A certa em verde, com o ícone de confere. É a informação que o
+   professor mais precisa validar de olho: se a marcação caiu na
+   alternativa errada, tudo o mais não importa. */
+.importar-espiada__certa {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* ============================================================
+   📌 02/09/2026 — AS PERGUNTAS BARRADAS POR JÁ EXISTIREM.
+
+   Verde, e não âmbar: não é problema nenhum: é o sistema
+   fazendo o que foi pedido. Se fosse amarelo de aviso, o
+   professor acharia que precisa consertar alguma coisa no
+   arquivo dele.
+   ============================================================ */
+.importar-repetidas {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-left: 4px solid var(--green-dark);
+  border-radius: 10px;
+  background: var(--ground);
+}
+
+.importar-repetidas .importar-avisos__cabeca { color: var(--green-dark); }
+
+.importar-repetidas__lista {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+/* O enunciado inteiro pode ser longo: uma linha por pergunta,
+   cortada com reticências. Quem precisa do texto todo abre o
+   arquivo — aqui é só pra reconhecer qual é. */
+.importar-repetidas__lista li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  margin-bottom: 2px;
+}

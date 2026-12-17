@@ -1,0 +1,120 @@
+/* ============================================================
+   admin-acessos.css — A TELA DE QUEM ENTRA NO SISTEMA.
+   ============================================================ */
+
+/* As colunas da equipe e as do aluno. No celular tudo empilha —
+   é a mesma regra das outras listas do painel. */
+.acessos-linha {
+  grid-template-columns: 1.4fr 1fr 150px 110px 90px;
+}
+
+.alunos-linha {
+  grid-template-columns: 1.6fr 90px 170px 150px;
+}
+
+@media (max-width: 900px) {
+  .acessos-linha,
+  .alunos-linha {
+    grid-template-columns: 1fr !important;
+    gap: 6px;
+  }
+
+  /* No celular a linha do cabeçalho não ajuda: cada valor já
+     aparece embaixo do outro, com o próprio texto explicando. */
+  .linha--cab.acessos-linha { display: none; }
+}
+
+/* O cargo vira etiqueta: numa lista de 15 contas, é o que o olho
+   procura primeiro ("quem aqui é administrador geral?"). */
+.cargo {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  white-space: nowrap;
+}
+
+.cargo--super {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.cargo--unidade {
+  background: rgba(0, 200, 90, 0.16);
+  color: #065F46;
+  border-color: var(--green-dark);
+}
+
+.cargo--professor {
+  background: var(--ground);
+  color: var(--navy);
+}
+
+.acessos-explica {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+.acessos-busca {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 620px) {
+  .acessos-busca { flex-direction: column; align-items: stretch; }
+}
+
+/* A dica e as abas de "só ativos / todos", lado a lado. */
+.acessos-filtro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.acessos-abas {
+  display: flex;
+  border: 2.5px solid var(--navy);
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: var(--shadow-hard-sm);
+  flex-shrink: 0;
+}
+
+.aba {
+  background: var(--white);
+  border: none;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.aba + .aba { border-left: 2.5px solid var(--navy); }
+
+.aba--ativa {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* O "achei 1150, estou mostrando 100". Fica em cima da lista, com
+   fundo diferente, pra ninguém achar que a busca trouxe só 100. */
+.acessos-quantos {
+  background: var(--ground);
+  border-top: 2.5px solid var(--navy);
+  border-bottom: 2.5px solid var(--navy);
+  padding: 11px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+}

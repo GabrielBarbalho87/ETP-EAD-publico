@@ -1,0 +1,45 @@
+# ============================================================
+# .gitignore — a lista de "NÃO SUBIR PRO GITHUB".
+#
+# Pensa nele como a lista do que fica dentro de casa quando você
+# abre a porta pra visita. Tudo que está escrito aqui o Git finge
+# que não existe: nunca vai parar na internet.
+#
+# ⚠️ ESTE ARQUIVO NASCEU ANTES DO RESTO DO PROJETO, DE PROPÓSITO.
+# Se um segredo for criado antes da trava existir, ele pode entrar
+# no histórico do Git — e no histórico ele FICA, mesmo que você
+# apague o arquivo depois. Por isso a trava vem primeiro.
+# ============================================================
+
+# --- SEGREDOS (o motivo principal deste arquivo) ---
+# config.php   = senha do banco de dados + chave que assina os logins
+# unidades.php = tokens da API do Sponte das 3 unidades
+# Se qualquer um dos dois vazar, alguém entra no sistema como se
+# fosse a escola. Nunca, jamais, em hipótese alguma, subir.
+backend/config/config.php
+backend/config/unidades.php
+*.env
+.env
+.env.*
+!.env.example
+
+# --- Coisas que o aluno e o professor enviam ---
+# Vídeos, materiais e trabalhos entregues. São arquivos pesados e,
+# principalmente, são dados de pessoas reais. Não vão pro repositório.
+backend/uploads/
+
+# --- Coisas que o computador gera sozinho ---
+# Dá pra recriar tudo isso com um comando, não precisa guardar.
+node_modules/
+frontend/dist/
+frontend/node_modules/
+*.log
+
+# --- O mapa do código (graphify) ---
+# É uma foto do projeto que a gente regera quando quiser.
+graphify-out/
+
+# --- Lixo do sistema operacional ---
+Thumbs.db
+desktop.ini
+.DS_Store

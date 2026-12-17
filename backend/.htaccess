@@ -1,0 +1,19 @@
+# ============================================================
+# ⚠️ ATENÇÃO: NÃO colocar "Require all denied" AQUI (na pasta backend/).
+# ------------------------------------------------------------
+# Parece a coisa certa a fazer — "tranco a pasta inteira e pronto" —
+# mas DERRUBA O SISTEMA TODO com erro 403. Já aconteceu no Minhas
+# Apostilas, então fica registrado aqui pra não acontecer de novo.
+#
+# Por quê: no ServHost o app é instalado DENTRO do public_html. O
+# document root do subdomínio (backend/public) fica ANINHADO embaixo
+# do public_html, e o Apache lê ESTE arquivo também quando alguém
+# acessa o subdomínio. Um "deny" aqui bloqueia o próprio site.
+#
+# A proteção certa fica nas SUBPASTAS sensíveis, que o subdomínio
+# NUNCA serve por HTTP: config/, lib/, routes/ e uploads/.
+# Cada uma tem o seu próprio .htaccess com "Require all denied".
+#
+# Este arquivo é propositalmente inofensivo: ele existe só pra
+# carregar este aviso.
+# ============================================================

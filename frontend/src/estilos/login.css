@@ -1,0 +1,108 @@
+/* ============================================================
+   login.css — A PORTA DE ENTRADA.
+   Valores copiados do mockup aprovado (borda 3px, sombra 8px,
+   peso 900 no título).
+   ============================================================ */
+
+.login-tela {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 46px 20px;
+  background: var(--ground);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--white);
+  border: 3px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--navy-dark);
+  padding: 28px;
+}
+
+/* ------------------------------------------------------------
+   O CABEÇALHO DO CARTÃO — logo, título e frase.
+
+   Os três ficam CENTRALIZADOS, como um bloco só. Os campos
+   embaixo continuam alinhados à esquerda: rótulo centralizado
+   em formulário faz o olho procurar onde cada campo começa.
+   ------------------------------------------------------------ */
+
+.login-card__topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* A logo oficial da ETP.
+   ⚠️ Largura definida e altura AUTOMÁTICA: é o que impede a
+   imagem de esticar ou achatar em qualquer tela. E o "block"
+   com margem automática é o que centraliza de verdade — imagem
+   solta no meio do texto fica presa ao alinhamento dele, que
+   foi como ela tinha ficado torta. */
+.login-card__logo {
+  display: block;
+  width: 200px;
+  max-width: 78%;
+  height: auto;
+  margin: 0 auto 16px;
+}
+
+.login-card__t {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.login-card__s {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  margin: 6px 0 0;
+
+  /* Segura a frase em duas linhas equilibradas em vez de deixar
+     uma palavra sozinha na segunda linha. */
+  max-width: 30ch;
+}
+
+
+/* ------------------------------------------------------------
+   "Lembrar meus dados neste aparelho" — a mesma opção que o aluno
+   já conhece do Minhas Apostilas.
+
+   A <label> inteira é clicável (não só o quadradinho): num
+   celular, acertar 16px com o dedo é ruim, e o texto ao lado dá
+   um alvo do tamanho da linha.
+   ------------------------------------------------------------ */
+.lembrar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--texto, #374151);
+  cursor: pointer;
+
+  /* Sem isto, o duplo clique apressado seleciona a frase em azul
+     em vez de marcar a caixinha. */
+  user-select: none;
+}
+
+.lembrar input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--navy, #0D1B6E);
+}
+
+.lembrar input:disabled,
+.lembrar:has(input:disabled) {
+  cursor: default;
+  opacity: .6;
+}

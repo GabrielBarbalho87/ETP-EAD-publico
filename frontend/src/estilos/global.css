@@ -1,0 +1,171 @@
+/* ============================================================
+   global.css — A PELE DO APP.
+
+   ⚠️ LEIA ANTES DE MEXER:
+   Os valores aqui embaixo NÃO foram escolhidos agora. Eles são
+   cópia literal do mockup que a Iasmim aprovou, que por sua vez
+   veio do app "Minhas Apostilas". A borda grossa, a sombra dura
+   e a Poppins 800/900 SÃO a identidade da ETP.
+
+   Já aconteceu de "suavizar" isso (borda mais fina, sombra
+   difusa, fonte mais leve) e o resultado foi recusado com a
+   frase "ficou com cara de IA".
+
+   👉 Se pedirem pra mudar a aparência, mude O ITEM PEDIDO.
+      Não redesenhe os tokens.
+   ============================================================ */
+
+:root {
+  /* --- As cores da marca --- */
+  --navy:        #0D1B6E;   /* o azul da ETP, cor principal */
+  --navy-dark:   #080F45;   /* o mesmo azul, mais fundo */
+  --royal:       #1A4DB5;   /* azul de apoio, para links e realces */
+  --green:       #00C85A;   /* o verde do "feito", "assistido", "certo" */
+  --green-dark:  #00A848;
+  --white:       #FFFFFF;
+  --ink:         #0A0E1A;   /* a cor do texto escuro */
+  --gray:        #6B7280;   /* texto secundário, o que explica */
+  --ground:      #F3F4F6;   /* o fundo cinza claro das telas */
+  --line:        #E5E7EB;   /* fios de separação */
+  --warning:     #F59E0B;   /* atenção, avisos */
+
+  /* --- O jeito das caixas: é ISTO que dá a cara do app --- */
+  --bold-border:    2.5px solid var(--navy);
+  --shadow-hard:    5px 5px 0 var(--navy);
+  --shadow-hard-sm: 3px 3px 0 var(--navy);
+  --radius-bold:    16px;
+
+  --font: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Deixa os campos de formulário do navegador em modo claro. */
+  color-scheme: light;
+}
+
+/* ============================================================
+   O BÁSICO — vale pra página inteira
+   ============================================================ */
+
+/* Faz largura e altura já contarem borda e recheio junto.
+   Sem isso, somar uma borda de 2.5px estoura a conta do
+   tamanho e o layout "vaza" pro lado. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--ground);
+  color: var(--ink);
+
+  /* Deixa as letras mais macias na tela (sem mudar o desenho da
+     fonte — é só o jeito de pintar). */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* No celular, tira o "brilho" cinza que aparece ao tocar. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Títulos entram no peso da marca. */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Botões e campos não herdam a fonte sozinhos — precisa mandar. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--royal);
+}
+
+/* ============================================================
+   OS ÍCONES
+
+   O ".sprite" é o depósito de desenhos: fica na página mas não
+   aparece (tamanho zero). O ".i" é cada ícone usado de verdade.
+
+   O segredo é o "stroke: currentColor": o ícone se pinta com a
+   MESMA cor do texto ao redor. Ícone dentro de um botão navy sai
+   navy; dentro de texto branco sai branco. Ninguém precisa
+   avisar a cor em lugar nenhum.
+   ============================================================ */
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.i {
+  width: 18px;
+  height: 18px;
+  display: block;
+
+  /* Impede o ícone de ser espremido quando o texto do lado é
+     comprido. Sem isso, o cadeado vira um risco achatado. */
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ============================================================
+   ACESSIBILIDADE — dois cuidados que valem para o app inteiro
+   ============================================================ */
+
+/* Quem navega pelo TECLADO precisa enxergar onde está. O anel só
+   aparece pra quem usa teclado (:focus-visible), então não
+   atrapalha quem clica com o mouse. */
+:focus-visible {
+  outline: 3px solid var(--royal);
+  outline-offset: 2px;
+}
+
+/* Tem gente que sente enjoo com animação. O sistema operacional
+   avisa isso, e aqui a gente respeita: desliga os movimentos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   NO CELULAR a sombra encolhe.
+   A sombra de 5px é desenhada pra tela grande; no celular ela
+   come espaço que faz falta. 3px mantém o mesmo efeito.
+   ============================================================ */
+@media (max-width: 767px) {
+  :root {
+    --shadow-hard: var(--shadow-hard-sm);
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- viewport-fit=cover: no iPhone, deixa o vídeo encostar mesmo
+         na beirada da tela, sem faixa branca do lado. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <!-- A cor da barra de cima do celular, pra combinar com o app. -->
+    <meta name="theme-color" content="#0D1B6E" />
+
+    <!-- O ícone da ETP: na aba do navegador e no atalho da tela de
+         início do celular. São os MESMOS arquivos do Minhas
+         Apostilas — os dois sistemas são da mesma escola e não
+         faz sentido cada um ter um ícone.
+         O .svg vem primeiro porque não borra em tela nenhuma; o
+         .png fica de reserva pra quem não entende svg. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- A fonte da casa. No mockup ela foi embutida em base64 porque
+         o artifact bloqueia CDN; aqui, no app de verdade, o
+         carregamento normal do Google Fonts funciona. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Aulas — ETP Educacional</title>
+  </head>
+  <body>
+    <!-- É aqui dentro que o React desenha o site inteiro. -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+/* ============================================================
+   aluno-listas.css — AS ABAS "EXERCÍCIOS" E "NOTAS".
+
+   As duas mostram a mesma coisa em listas parecidas, então o
+   estilo mora num arquivo só: item, etiqueta e o número da nota.
+   ============================================================ */
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid var(--navy);
+  padding: 13px 16px;
+  color: var(--navy);
+}
+
+.item:last-child { border-bottom: none; }
+
+.item--clicavel { cursor: pointer; }
+.item--clicavel:hover { background: rgba(26, 77, 181, 0.06); }
+.item--clicavel:active { background: rgba(26, 77, 181, 0.12); }
+
+/* O que está trancado fica visivelmente apagado — e continua
+   legível, porque o motivo do cadeado é o que a pessoa precisa
+   ler. */
+.item--travado {
+  background: var(--ground);
+  color: var(--gray);
+  cursor: default;
+}
+
+.item--travado .item__t { color: var(--gray); }
+
+.item__icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--white);
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--navy);
+}
+
+/* Já respondido: o mesmo quadradinho, verde. */
+.item__icone--ok {
+  background: var(--green);
+}
+
+.item--travado .item__icone {
+  border-color: var(--gray);
+  color: var(--gray);
+}
+
+/* A nota ocupa o lugar do ícone na aba de notas: é ela que a
+   pessoa veio olhar, então é ela que fica grande. */
+.item__nota {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--green);
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.item__t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.item__s {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+.etiqueta {
+  margin-left: auto;
+  flex-shrink: 0;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  border: 2.5px solid var(--navy);
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: var(--white);
+  color: var(--navy);
+}
+
+.etiqueta--ok {
+  background: rgba(0, 200, 90, 0.16);
+  border-color: var(--green-dark);
+  color: #065F46;
+}
+
+/* ============================================================
+   O CABEÇALHO DA AULA DENTRO DO MÓDULO (03/09/2026)
+
+   Pedido da direção: "os exercícios abaixo de cada aula, para
+   saber de qual exercício é". Esta faixa é o que separa os
+   exercícios de uma aula dos da seguinte.
+
+   🔑 Ela é uma FAIXA (fundo cinza, largura toda) e não um texto
+   solto: numa lista de itens todos parecidos, um título sem fundo
+   passaria por mais um item e o aluno tentaria clicar nele.
+   ============================================================ */
+
+.grupo-aula {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+
+  padding: 9px 16px 7px;
+  background: var(--ground);
+  border-bottom: 2.5px solid var(--navy);
+}
+
+/* O rótulo "AULA" / "REVISÃO". Miúdo de propósito: quem lê a lista
+   procura o NOME da aula, não a palavra "aula". */
+.grupo-aula__r {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.grupo-aula__t {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+/* A disciplina a que a aula pertence (ou, na revisão, o aviso de
+   que ela não é de aula nenhuma). */
+.grupo-aula__s {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+/* ============================================================
+   A MÉDIA, no alto da aba de notas
+   ============================================================ */
+
+.nota-media {
+  background: var(--navy);
+  color: var(--white);
+  border: var(--bold-border);
+  border-radius: var(--radius-bold);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  text-align: center;
+}
+
+.nota-media__n {
+  font-family: var(--mono);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--green);
+}
+
+.nota-media__r {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 8px;
+}

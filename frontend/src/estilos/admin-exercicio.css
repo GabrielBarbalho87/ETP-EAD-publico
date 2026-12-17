@@ -1,0 +1,180 @@
+/* ============================================================
+   admin-exercicio.css — A TELA DE MONTAR O QUIZ.
+
+   Só o que é dessa tela. A moldura (menu, cabeçalho, cartão) vem
+   do admin.css, e botão/campo vêm do componentes.css.
+   ============================================================ */
+
+/* Dois campos lado a lado no computador, empilhados no celular. */
+.ex-dupla {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .ex-dupla { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   UMA PERGUNTA
+
+   Cada pergunta é um cartão. A borda mais forte na esquerda serve
+   de "lombada": numa tela com 10 perguntas, é o que faz o olho
+   achar onde uma acaba e a outra começa ao rolar depressa.
+   ============================================================ */
+
+.pergunta {
+  border-left-width: 8px;
+}
+
+/* ============================================================
+   UMA ALTERNATIVA
+
+   A bolinha, o texto e o X de tirar, na mesma linha.
+   ============================================================ */
+
+.alternativa {
+  display: grid;
+  grid-template-columns: 26px 1fr 34px;
+  align-items: center;
+  gap: 10px;
+
+  padding: 6px;
+  border: 2.5px solid transparent;
+  border-radius: 12px;
+}
+
+/* A alternativa CERTA fica verde e visivelmente diferente das
+   outras. Quem monta o quiz precisa bater o olho e confirmar o
+   gabarito sem clicar em nada. */
+.alternativa--certa {
+  background: rgba(0, 200, 90, 0.12);
+  border-color: var(--green-dark);
+}
+
+/* A bolinha do navegador é pequena demais pra ser o botão mais
+   importante da tela. accent-color pinta ela com o verde da
+   marca sem precisar desenhar uma bolinha nova. */
+.alternativa__radio {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--green-dark);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* ============================================================
+   O RODAPÉ COM OS DOIS BOTÕES
+
+   "Adicionar pergunta" e "Salvar" ficam juntos no fim da lista,
+   que é onde a mão está depois de digitar a última pergunta.
+   ============================================================ */
+
+.ex-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+
+  border-top: 3px solid var(--navy);
+  padding-top: 18px;
+  margin-top: 4px;
+}
+
+/* A seta de "subir" é a mesma de descer, virada de cabeça pra
+   baixo. Um desenho a menos pra manter. */
+.seta-pra-cima {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   DE ONDE VÊM AS PERGUNTAS (banco de questões, 19/08/2026)
+
+   A escolha entre "sempre estas perguntas" e "sortear do banco"
+   é a decisão mais importante da tela, então ela não pode ser um
+   selectzinho perdido: cada opção é um bloco clicável inteiro,
+   com a explicação embaixo do nome. A pessoa escolhe lendo o que
+   vai acontecer, não adivinhando pelo rótulo.
+   ============================================================ */
+.escolha {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--white);
+
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.escolha:hover {
+  border-color: var(--navy);
+}
+
+/* A escolhida ganha a borda cheia da marca — o mesmo tratamento
+   que a alternativa certa do quiz, pra ser a mesma língua. */
+.escolha--ativa {
+  border-color: var(--navy);
+  background: #F7F8FF;
+}
+
+.escolha input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.escolha > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.escolha strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.escolha .dica {
+  margin: 0;
+}
+
+/* O "embaralhar" é um ajuste fino, não uma bifurcação: fio de
+   1px pra não competir com as duas opções principais. */
+.escolha--simples {
+  border-width: 1.5px;
+  border-style: dashed;
+}
+
+.escolha--simples:hover {
+  border-color: var(--line);
+}
+
+/* O quanto sortear aparece indentado embaixo da opção que o
+   ativou, pra ficar claro que pertence a ela. */
+.sorteio-config {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-left: 32px;
+  padding-left: 16px;
+  border-left: 3px solid var(--navy);
+}
+
+@media (max-width: 640px) {
+  .sorteio-config {
+    margin-left: 0;
+    padding-left: 12px;
+  }
+}

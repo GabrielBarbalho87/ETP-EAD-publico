@@ -1,0 +1,218 @@
+/* ============================================================
+   quiz.css — O EXERCÍCIO.
+
+   Regras da escola que este arquivo precisa respeitar:
+   · o aluno REFAZ quantas vezes quiser (o quiz é pra aprender;
+     quem vale nota é a prova presencial);
+   · a devolutiva mostra onde errou E qual era a certa;
+   · o quiz NÃO trava o módulo seguinte.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   A RÉGUA DE PASSOS — "pergunta 3 de 5"
+
+   Um risquinho por pergunta. Verde = já respondeu, azul = está
+   nesta agora. Serve pra ele saber quanto falta antes de
+   começar a responder, sem precisar rolar até o fim.
+   ------------------------------------------------------------ */
+
+.passos {
+  display: flex;
+  gap: 5px;
+}
+
+.passos i {
+  height: 7px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--ground);
+  border: 2px solid var(--navy);
+}
+
+.passos i.done { background: var(--green); }
+.passos i.on   { background: var(--royal); }
+
+/* ------------------------------------------------------------
+   UMA ALTERNATIVA
+   ------------------------------------------------------------ */
+
+.op {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 2.5px solid var(--navy);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+
+  /* Cada alternativa é um botão de largura inteira: o aluno
+     acerta o toque em qualquer ponto da linha, não só na
+     letrinha. No celular isso faz muita diferença. */
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.op:active { transform: translate(2px, 2px); }
+
+.op__letra {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 2.5px solid var(--navy);
+  background: var(--ground);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+/* A marcada ganha a sombra dura e um fundo levemente azul. */
+.op--marcada {
+  box-shadow: var(--shadow-hard-sm);
+  background: rgba(26, 77, 181, 0.08);
+}
+
+.op--marcada .op__letra {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ------------------------------------------------------------
+   AS CORES DA DEVOLUTIVA
+
+   ⚠️ A cor sozinha não pode ser a única informação: quem não
+   distingue verde de vermelho ficaria sem saber o que acertou.
+   Por isso toda alternativa da devolutiva tem também o ÍCONE
+   (check ou x) e a palavra escrita.
+   ------------------------------------------------------------ */
+
+.op--certa {
+  border-color: var(--green-dark);
+  background: rgba(0, 200, 90, 0.12);
+  box-shadow: 3px 3px 0 var(--green-dark);
+}
+
+.op--certa .op__letra {
+  background: var(--green);
+  border-color: var(--green-dark);
+}
+
+.op--errada {
+  border-color: #DC2626;
+  background: #FEF2F2;
+  box-shadow: 3px 3px 0 #DC2626;
+}
+
+.op--errada .op__letra {
+  background: #DC2626;
+  border-color: #DC2626;
+  color: var(--white);
+}
+
+/* Na devolutiva as alternativas não são mais clicáveis. */
+.op--travada { cursor: default; }
+.op--travada:active { transform: none; }
+
+/* Empurra o ícone de certo/errado para a ponta direita. */
+.op__marca {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   O ENUNCIADO DA PERGUNTA
+   ------------------------------------------------------------ */
+
+.quiz-pergunta {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+.quiz-contador {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------------
+   O RESULTADO
+   ------------------------------------------------------------ */
+
+.resultado {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.resultado__nota {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+}
+
+.resultado__de {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
+.resultado__frase {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 12px;
+}
+
+/* A moldura em volta de cada pergunta revisada. */
+.revisao__item {
+  padding: 16px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.revisao__item:first-child { padding-top: 0; }
+.revisao__item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.revisao__cab {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.revisao__selo {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2.5px solid var(--navy);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.revisao__selo--ok  { background: var(--green); color: var(--navy); }
+.revisao__selo--nao { background: #DC2626; color: var(--white); border-color: #DC2626; }
+
+/* Os botões do rodapé do quiz. */
+.quiz-rodape {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.quiz-rodape .btn { flex: 1; }

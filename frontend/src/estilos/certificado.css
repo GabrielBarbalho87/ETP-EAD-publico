@@ -1,0 +1,242 @@
+/* ============================================================
+   certificado.css — A PROVA DO MINICURSO E O CERTIFICADO (25/11/2026)
+
+   Usa o mesmo vocabulário do resto do aluno: cartão de borda
+   grossa, sombra dura, verde = feito, tracejado = ainda não abriu.
+   ============================================================ */
+
+.prova-mini {
+  display: grid;
+  gap: 12px;
+}
+
+.prova-mini__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prova-mini__icone {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 2.5px solid var(--navy);
+  background: var(--white);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+}
+
+.prova-mini--aprovado .prova-mini__icone {
+  background: var(--green);
+}
+
+.prova-mini--reprovado .prova-mini__icone {
+  background: var(--ground);
+  color: var(--gray);
+}
+
+.prova-mini__t {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.prova-mini__s {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-top: 2px;
+}
+
+/* As regras, em três linhas curtas — o aluno lê ANTES de fazer. */
+.prova-mini__regras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.prova-mini__regras li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prova-mini__regras li svg {
+  color: var(--green-dark);
+  flex-shrink: 0;
+}
+
+.prova-mini__regras li.pendente svg {
+  color: var(--gray);
+}
+
+.prova-mini__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prova-mini__codigo {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+/* ---- O resultado da prova, em cima da nota ---- */
+.prova-resultado {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.prova-resultado__selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2.5px solid var(--navy);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prova-resultado__selo--aprovado  { background: var(--green); color: var(--navy); }
+.prova-resultado__selo--reprovado { background: #FEF2F2; color: #991B1B; border-color: #DC2626; }
+.prova-resultado__selo--refazer   { background: #FFF7E6; color: #92400E; border-color: var(--warning); }
+
+/* ============================================================
+   A PÁGINA PÚBLICA DE CONFERÊNCIA (/certificado/CODIGO)
+   ============================================================ */
+
+.conferir {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ground);
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.conferir__caixa {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  gap: 18px;
+}
+
+.conferir__logo {
+  height: 56px;
+  justify-self: center;
+}
+
+.conferir__form {
+  display: flex;
+  gap: 8px;
+}
+
+.conferir__form .input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.conferir__dados {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.conferir__dados div {
+  display: grid;
+  gap: 2px;
+}
+
+.conferir__dados dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.conferir__dados dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ============================================================
+   PAINEL: a assinatura e a lista
+   ============================================================ */
+
+.assinatura-caixa {
+  display: grid;
+  gap: 12px;
+}
+
+.assinatura-previa {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.assinatura-previa img {
+  max-width: 100%;
+  max-height: 110px;
+}
+
+.assinatura-previa__linha {
+  width: min(320px, 100%);
+  border-top: 1.5px solid var(--ink);
+  text-align: center;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.cert-lista {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cert-lista th,
+.cert-lista td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1.5px solid var(--line);
+  vertical-align: top;
+}
+
+.cert-lista th {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cert-lista__rolagem {
+  overflow-x: auto;
+}

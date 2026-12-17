@@ -1,0 +1,101 @@
+-- ============================================================
+-- 2026-09-09-modulo-prazo.sql — CADA MÓDULO DIZ EM QUANTOS DIAS
+-- ELE ABRE.
+--
+-- 22ª entrega. Até aqui o prazo era do ALUNO: uma data de entrada
+-- e um intervalo único que se repetia para todos os módulos (180
+-- dias, o 2º aos 180, o 3º aos 360). Não havia como um módulo
+-- abrir mais cedo ou mais tarde que os outros — e é exatamente
+-- isso que a escola precisa.
+--
+-- 🔑 O QUE O NÚMERO QUER DIZER: quantos DIAS CORRIDOS depois da
+-- DATA DE ENTRADA do aluno aquele módulo abre. É a data de
+-- entrada, não o módulo anterior. Assim:
+--
+--     Módulo 1 → 0     abre na matrícula
+--     Módulo 2 → 180   abre 180 dias depois da matrícula
+--     Módulo 3 → 200   abre 200 dias depois da matrícula
+--     Módulo 4 → 400   abre 400 dias depois da matrícula
+--
+-- Mexer no número do 3º NÃO empurra o 4º. Foi decisão dela, e o
+-- motivo é o de sempre: quem cadastra precisa enxergar a linha do
+-- tempo inteira sem fazer conta de cabeça.
+--
+-- 🔥 A DECISÃO QUE FAZ ESTA MIGRAÇÃO SER SEGURA:
+-- a coluna nasce VAZIA em todo mundo, e módulo VAZIO cai no
+-- padrão de sempre — (posição − 1) × 180 dias. Ou seja: no minuto
+-- seguinte a rodar este SQL, NADA muda para nenhum aluno. A regra
+-- nova só começa a valer, um módulo de cada vez, quando alguém
+-- digitar o número na tela do módulo.
+--
+-- ⚠️ ESCRITO SEM 'information_schema' DE PROPÓSITO: na hospedagem
+-- da ETP o usuário do banco NÃO tem acesso a essa tabela do
+-- sistema (#1044 - Acesso negado).
+--
+-- ⚠️ NÃO apaga nada. Só ACRESCENTA uma coluna. Desfazer é um DROP
+-- COLUMN (no fim).
+--
+-- ⚠️ RODAR DUAS VEZES DÁ ERRO #1060 ("Duplicate column name"), e
+-- esse erro é inofensivo: quer dizer que já foi rodado. Nada é
+-- alterado nessa segunda vez.
+--
+-- COMO RODAR NO cPanel:
+--   phpMyAdmin → banco etp_ead → aba SQL → colar tudo → Executar
+-- ============================================================
+
+
+-- ------------------------------------------------------------
+-- A coluna nova.
+--
+-- NULL e 0 são coisas DIFERENTES aqui, e a diferença importa:
+--   • NULL = ninguém digitou nada → cai no padrão da escola,
+--            (posição − 1) × 180 dias. É como está hoje.
+--   • 0    = abre NA DATA DE ENTRADA do aluno. É o que se põe no
+--            primeiro módulo do curso.
+-- ------------------------------------------------------------
+ALTER TABLE modulos
+  ADD COLUMN dias_para_abrir INT NULL AFTER ordem;
+
+
+-- ------------------------------------------------------------
+-- CONFERIR SE DEU CERTO
+-- Rode isto depois. Tem que listar os módulos com a coluna nova
+-- toda VAZIA (NULL) — que é o esperado logo depois da migração.
+-- ------------------------------------------------------------
+-- SELECT id, curso_id, numero, titulo, ordem, dias_para_abrir
+--   FROM modulos ORDER BY curso_id, ordem, id;
+
+
+-- ------------------------------------------------------------
+-- ⚠️ ANTES DE SUBIR: QUEM TEM PRAZO PRÓPRIO HOJE?
+--
+-- O campo "um módulo a cada quantos dias" saiu da ficha do aluno
+-- (decisão dela). Quem tiver um número diferente ali cadastrado
+-- passa a seguir o prazo dos MÓDULOS como todo mundo.
+--
+-- Esta consulta diz se isso atinge alguém. Se devolver ZERO
+-- linhas, ninguém muda de prazo. Se devolver alguém, é preciso
+-- decidir o que fazer com esses alunos ANTES do deploy — a saída
+-- pronta é liberar o módulo na mão pra eles.
+--
+-- 🔑 A coluna `dias_por_modulo` NÃO É APAGADA por esta migração,
+-- de propósito: é ela que faz o voltar-atrás funcionar. Basta
+-- repor os arquivos PHP antigos e o prazo por aluno volta a valer
+-- exatamente como estava.
+-- ------------------------------------------------------------
+-- SELECT unidade_id, matricula, nome, data_entrada, dias_por_modulo
+--   FROM alunos
+--  WHERE dias_por_modulo IS NOT NULL AND dias_por_modulo > 0;
+
+
+-- ------------------------------------------------------------
+-- SE PRECISAR DESFAZER
+--
+-- ⚠️ Isto apaga os prazos que já tiverem sido digitados nos
+-- módulos. Com a coluna fora, todos os módulos voltam ao padrão
+-- de 180 dias por posição.
+--
+-- 🔑 Só rode isto junto com a volta dos arquivos PHP antigos: o
+-- código desta entrega procura a coluna e quebra sem ela.
+-- ------------------------------------------------------------
+-- ALTER TABLE modulos DROP COLUMN dias_para_abrir;

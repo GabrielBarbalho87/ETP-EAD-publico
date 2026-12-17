@@ -1,0 +1,75 @@
+/* ============================================================
+   admin-liberar.css — A JANELA DE LIBERAR MÓDULO NA MÃO.
+   ============================================================ */
+
+.liberar-dupla {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 620px) {
+  .liberar-dupla { grid-template-columns: 1fr; }
+}
+
+/* A lista de quem já está liberado, separada do formulário por
+   uma linha grossa: são duas coisas diferentes na mesma janela —
+   uma cria, a outra desfaz. */
+.liberar-lista {
+  margin-top: 20px;
+  border-top: 3px solid var(--navy);
+  padding-top: 12px;
+}
+
+.liberar-lista__titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+
+.liberado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.liberado:last-child { border-bottom: none; }
+
+/* ============================================================
+   📌 01/09/2026b — A TURMA INTEIRA.
+   ============================================================ */
+
+/* O bloco da turma é uma caixa com fundo próprio porque ele
+   divide a janela com o "liberar um aluno só". Sem a moldura, os
+   dois formulários viram um só na leitura rápida — e alguém
+   digita a matrícula no campo da turma. */
+.liberar-bloco {
+  background: var(--ground);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.liberar-bloco__titulo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+
+/* Dentro da caixa da turma a lista não precisa da linha grossa
+   de novo — a moldura já separa. */
+.liberar-bloco .liberar-lista {
+  border-top: 2px solid var(--line);
+  margin-top: 14px;
+}
